@@ -109,12 +109,14 @@ import { splitRegexPipe, joinRegexPipe } from '~/util/validate';
 import { useCategoryStore } from '~/stores/categories';
 import { validateRegex, isRegexBroad } from '~/util/validate';
 import {
+  BROWSER_SELECT_KEYS,
   CANONICAL_SELECT_KEYS,
   defaultCategoryRank,
   normalizeRuleFields,
   normalizeSelectKeys,
   isEmptyCategoryParent,
 } from '~/util/classes';
+import { supportsMergeSubwatcherFields } from '~/util/serverCapabilities';
 
 import 'vue-awesome/icons/trash';
 import 'vue-awesome/icons/plus';
@@ -290,10 +292,15 @@ export default {
       return this.validPriority;
     },
     fieldOptions: function () {
-      const extra = (this.editing.match_fields || []).filter(
-        k => !(CANONICAL_SELECT_KEYS as readonly string[]).includes(k)
-      );
-      return [...CANONICAL_SELECT_KEYS, ...extra];
+      // url/$domain only reach categorized window events when the server can
+      // merge browser fields and the query passes browser buckets (see
+      // canonicalEvents). Without the merge only macOS window events carry
+      // url, so don't offer these keys there.
+      const offered: readonly string[] = supportsMergeSubwatcherFields()
+        ? [...CANONICAL_SELECT_KEYS, ...BROWSER_SELECT_KEYS]
+        : CANONICAL_SELECT_KEYS;
+      const extra = (this.editing.match_fields || []).filter(k => !offered.includes(k));
+      return [...offered, ...extra];
     },
     // The offered fields, and any other the stored rule already names.
     patternFields: function (): string[] {

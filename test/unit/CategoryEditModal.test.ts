@@ -5,6 +5,7 @@ import { createPinia, PiniaVuePlugin, setActivePinia } from 'pinia';
 import CategoryEditModalComponent from '~/components/CategoryEditModal.vue';
 import CategoryEditTree from '~/components/CategoryEditTree.vue';
 import { useCategoryStore } from '~/stores/categories';
+import { setSupportsMergeSubwatcherFields } from '~/util/serverCapabilities';
 import { splitRegexPipe } from '~/util/validate';
 
 // Tests call Options API members directly, which the Vue constructor type doesn't expose.
@@ -181,6 +182,33 @@ describe('CategoryEditModal field-scoped rules', () => {
       editing: { match_fields: [] },
     });
     expect(fieldOptions).toEqual(['app', 'title']);
+  });
+
+  describe('browser fields', () => {
+    const fieldOptions = (match_fields: string[]) =>
+      CategoryEditModal.computed.fieldOptions.call({ editing: { match_fields } });
+
+    afterEach(() => setSupportsMergeSubwatcherFields(false));
+
+    test('url and $domain are offered when the server merges browser fields', () => {
+      setSupportsMergeSubwatcherFields(true);
+      expect(fieldOptions([])).toEqual(['app', 'title', 'url', '$domain']);
+    });
+
+    test('a stored url field stays visible when the server cannot merge browser fields', () => {
+      expect(fieldOptions(['url'])).toEqual(['app', 'title', 'url']);
+    });
+
+    test('a stored url field is listed once when browser fields are offered', () => {
+      setSupportsMergeSubwatcherFields(true);
+      expect(fieldOptions(['url', 'project'])).toEqual([
+        'app',
+        'title',
+        'url',
+        '$domain',
+        'project',
+      ]);
+    });
   });
 });
 
