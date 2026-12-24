@@ -605,11 +605,18 @@ export default {
   },
   timespiral: {
     title: 'Timespiral',
-    wip: 'Ini adalah eksperimen yang masih dalam pengerjaan.',
-    noAfkBucket: 'Bucket AFK tidak ditemukan di host ini. Pasang',
-    noAfkBucketSuffix: 'untuk menggunakan Timespiral.',
-    bucketLabel: 'Bucket:',
-    eventsLabel: 'Event:',
+    device: 'Perangkat',
+    noData:
+      'Tidak ditemukan perangkat dengan aktivitas jendela atau aplikasi. Untuk melacaknya, pasang',
+    now: 'Sekarang',
+    prevDay: 'Hari sebelumnya',
+    nextDay: 'Hari berikutnya',
+    rotate: 'Berputar mengikuti waktu',
+    depth: 'Kedalaman spiral',
+    yesterday: 'Kemarin',
+    noActivity: 'Tidak ada aktivitas',
+    help: 'Gulir untuk berpindah waktu (tahan Shift untuk hari penuh), seret untuk memutar, klik dua kali untuk melompat ke sana. Klik kategori untuk menyorotnya.',
+    keys: 'Tombol: ←/→ jam, ↑/↓ hari, PgUp/PgDn minggu, N sekarang, Esc hapus sorotan.',
   },
   datepicker: {
     noDateSelected: 'Tidak ada tanggal dipilih',

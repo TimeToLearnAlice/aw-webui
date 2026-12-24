@@ -612,11 +612,18 @@ export default {
   },
   timespiral: {
     title: 'Espiral do tempo',
-    wip: 'Este é um experimento em andamento.',
-    noAfkBucket: 'Nenhum bucket AFK encontrado neste host. Instale',
-    noAfkBucketSuffix: 'para usar a Espiral do tempo.',
-    bucketLabel: 'Bucket:',
-    eventsLabel: 'Eventos:',
+    device: 'Dispositivo',
+    noData:
+      'Nenhum dispositivo com atividade de janelas ou aplicativos foi encontrado. Para rastreá-la, instale',
+    now: 'Agora',
+    prevDay: 'Dia anterior',
+    nextDay: 'Próximo dia',
+    rotate: 'Girar com o tempo',
+    depth: 'Profundidade da espiral',
+    yesterday: 'Ontem',
+    noActivity: 'Nenhuma atividade',
+    help: 'Role para avançar ou voltar no tempo (segure Shift para dias inteiros), arraste para girar, clique duas vezes para ir até lá. Clique em uma categoria para destacá-la.',
+    keys: 'Teclas: ←/→ hora, ↑/↓ dia, PgUp/PgDn semana, N agora, Esc remover destaque.',
   },
   datepicker: {
     noDateSelected: 'Nenhuma data selecionada',

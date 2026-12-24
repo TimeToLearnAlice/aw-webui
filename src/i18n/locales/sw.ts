@@ -607,11 +607,18 @@ export default {
   },
   timespiral: {
     title: 'Timespiral',
-    wip: 'Hii ni jaribio linaloendelea.',
-    noAfkBucket: 'Hakuna bucket ya AFK iliyopatikana kwenye mwenyeji huu. Sakinisha',
-    noAfkBucketSuffix: 'kutumia Timespiral.',
-    bucketLabel: 'Bucket:',
-    eventsLabel: 'Matukio:',
+    device: 'Kifaa',
+    noData:
+      'Hakuna kifaa chenye shughuli za dirisha au programu kilichopatikana. Ili kufuatilia, sakinisha',
+    now: 'Sasa',
+    prevDay: 'Siku iliyotangulia',
+    nextDay: 'Siku inayofuata',
+    rotate: 'Zungusha kwa kufuata wakati',
+    depth: 'Kina cha spirali',
+    yesterday: 'Jana',
+    noActivity: 'Hakuna shughuli',
+    help: 'Tembeza ili kusogea katika wakati (shikilia Shift kwa siku nzima), buruta ili kuzungusha, bofya mara mbili ili kuruka hapo. Bofya kategoria ili kuiangazia.',
+    keys: 'Vitufe: ←/→ saa, ↑/↓ siku, PgUp/PgDn wiki, N sasa, Esc ondoa uangazaji.',
   },
   datepicker: {
     noDateSelected: 'Hakuna tarehe iliyochaguliwa',
