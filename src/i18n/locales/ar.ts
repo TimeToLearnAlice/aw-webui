@@ -252,7 +252,7 @@ export default {
       labelPlaceholder: 'مثال: العمل',
       category: 'الفئة',
       all: 'الكل',
-      categoryHelp: 'طابق اسم الفئة في قواعد التصنيف في AW، أو استخدم "الكل" للوقت الإجمالي.',
+      categoryHelp: 'طابق اسم الفئة في قواعد التصنيف في AW، أو استخدم "All" للوقت الإجمالي.',
       thresholds: 'الحدود',
       thresholdsPlaceholder: 'مثال: 60، 120، 240',
       thresholdsHelp: 'دقائق صحيحة موجبة مفصولة بفواصل. يُطلق إشعار عند تجاوز كل حد.',
@@ -469,6 +469,7 @@ export default {
     invalidForm: 'إدخال النموذج غير صالح: {errors}',
     errIdNotUnique: 'المعرّف غير فريد',
     errMissingId: 'المعرّف مفقود',
+    errIdReserved: '"default" محجوز',
     errMissingName: 'الاسم مفقود',
   },
   activityView: {
@@ -613,6 +614,7 @@ export default {
     nextMonth: 'الشهر التالي',
     nextYear: 'السنة التالية',
     today: 'اليوم',
+    selected: 'التاريخ المحدد',
   },
   ui: {
     activity: {
@@ -635,7 +637,7 @@ export default {
     },
     categoryTree: { showPercent: 'عرض النسبة المئوية' },
     selectCategories: {
-      chooseTag: 'اختر وسمًا...',
+      chooseTag: 'اختر فئة...',
       customRegex: 'regex مخصص',
       useExisting: 'استخدام الفئات الحالية',
     },
@@ -705,6 +707,7 @@ export default {
       duration: 'المدة',
       key: 'المفتاح',
       value: 'القيمة',
+      endBeforeStart: 'النهاية قبل البداية. صحّح الأوقات للحفظ.',
     },
     visualizations: { bundleIds: 'معرّفات الحزم' },
     eventList: {

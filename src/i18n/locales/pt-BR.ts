@@ -260,7 +260,7 @@ export default {
       category: 'Categoria',
       all: 'Todas',
       categoryHelp:
-        'Use o nome da categoria nas suas regras de categorização do AW ou escolha Todas para o tempo total.',
+        'Use o nome da categoria nas suas regras de categorização do AW ou use "All" para o tempo total.',
       thresholds: 'Limites',
       thresholdsPlaceholder: 'ex.: 60, 120, 240',
       thresholdsHelp:
@@ -483,6 +483,7 @@ export default {
     invalidForm: 'Dados do formulário inválidos: {errors}',
     errIdNotUnique: 'O ID não é único',
     errMissingId: 'ID ausente',
+    errIdReserved: '"default" é reservado',
     errMissingName: 'Nome ausente',
   },
   activityView: {
@@ -630,6 +631,7 @@ export default {
     nextMonth: 'Próximo mês',
     nextYear: 'Próximo ano',
     today: 'Hoje',
+    selected: 'Data selecionada',
   },
   ui: {
     activity: {
@@ -652,7 +654,7 @@ export default {
     },
     categoryTree: { showPercent: 'Mostrar porcentagem' },
     selectCategories: {
-      chooseTag: 'Escolha uma tag...',
+      chooseTag: 'Escolha uma categoria...',
       customRegex: 'Regex personalizada',
       useExisting: 'Usar categorias existentes',
     },
@@ -723,6 +725,7 @@ export default {
       duration: 'Duração',
       key: 'Chave',
       value: 'Valor',
+      endBeforeStart: 'O fim está antes do início. Corrija os horários para salvar.',
     },
     visualizations: { bundleIds: 'IDs de pacote' },
     eventList: {
@@ -979,6 +982,8 @@ export default {
       score: 'Pontuação',
       invalidScore:
         'Insira um número finito ou escolha “Herdar pontuação da categoria pai”. Em vez de 1,125, use 1.125 para um decimal ou 1125 para um número inteiro.',
+      descendantTaken:
+        'Uma subcategoria seria movida para {path}, que já existe. Renomeie ou mova essa categoria primeiro.',
       remove: 'Remover categoria',
       noRule: 'Sem regra',
       none: 'Nenhum',

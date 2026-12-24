@@ -479,6 +479,7 @@ export default {
     invalidForm: 'Ogiltig formulärinmatning: {errors}',
     errIdNotUnique: 'ID:t är inte unikt',
     errMissingId: 'ID saknas',
+    errIdReserved: '"default" är reserverat',
     errMissingName: 'Namn saknas',
   },
   activityView: {
@@ -624,6 +625,7 @@ export default {
     nextMonth: 'Nästa månad',
     nextYear: 'Nästa år',
     today: 'Idag',
+    selected: 'Valt datum',
   },
   ui: {
     activity: {
@@ -648,7 +650,7 @@ export default {
       showPercent: 'Visa procent',
     },
     selectCategories: {
-      chooseTag: 'Välj en tagg...',
+      chooseTag: 'Välj en kategori...',
       customRegex: 'Anpassat regex',
       useExisting: 'Använd befintliga kategorier',
     },
@@ -722,6 +724,7 @@ export default {
       duration: 'Varaktighet',
       key: 'Nyckel',
       value: 'Värde',
+      endBeforeStart: 'Slutet ligger före starten. Rätta tiderna för att spara.',
     },
     visualizations: {
       bundleIds: 'Bundle-ID:n',

@@ -48,6 +48,8 @@ export default {
     rejected: 'The server rejected that key. Check it and try again.',
     storageNote: 'The key is kept for this browser tab only.',
     connect: 'Connect',
+    cancelled: 'The dashboard cannot load without the API key.',
+    enterKey: 'Enter API key',
   },
   common: {
     retry: 'Retry',
@@ -285,7 +287,7 @@ export default {
       category: 'Category',
       all: 'All',
       categoryHelp:
-        'Match the category name in your AW categorization rules, or use All for total time.',
+        'Match the category name in your AW categorization rules (use "Parent > Child" for a subcategory), or use "All" for total time.',
       thresholds: 'Thresholds',
       thresholdsPlaceholder: 'e.g. 60, 120, 240',
       thresholdsHelp:
@@ -511,6 +513,7 @@ export default {
     invalidForm: 'Invalid form input: {errors}',
     errIdNotUnique: 'ID is not unique',
     errMissingId: 'Missing ID',
+    errIdReserved: '"default" is reserved',
     errMissingName: 'Missing name',
   },
   activityView: {
@@ -657,6 +660,7 @@ export default {
     nextMonth: 'Next month',
     nextYear: 'Next year',
     today: 'Today',
+    selected: 'Selected date',
   },
   ui: {
     activity: {
@@ -679,7 +683,7 @@ export default {
     },
     categoryTree: { showPercent: 'Show percent' },
     selectCategories: {
-      chooseTag: 'Choose a tag...',
+      chooseTag: 'Choose a category...',
       customRegex: 'Custom regex',
       useExisting: 'Use existing categories',
     },
@@ -750,6 +754,7 @@ export default {
       duration: 'Duration',
       key: 'Key',
       value: 'Value',
+      endBeforeStart: 'The end is before the start. Fix the times to save.',
     },
     visualizations: { bundleIds: 'Bundle IDs' },
     eventList: {
@@ -1002,6 +1007,9 @@ export default {
       score: 'Score',
       invalidScore:
         'Enter a finite number or choose Inherit parent score. Use 1.125 for a decimal or 1125 for a whole number instead of 1,125.',
+      nameTaken: 'Another category already has this name under this parent.',
+      descendantTaken:
+        'A subcategory would move to {path}, which already exists. Rename or move that category first.',
       remove: 'Remove category',
       noRule: 'No rule',
       none: 'None',

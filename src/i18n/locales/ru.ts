@@ -470,6 +470,7 @@ export default {
     invalidForm: 'Некорректные данные формы: {errors}',
     errIdNotUnique: 'ID не уникален',
     errMissingId: 'Нет ID',
+    errIdReserved: 'ID "default" зарезервирован',
     errMissingName: 'Нет названия',
   },
   activityView: {
@@ -616,6 +617,7 @@ export default {
     nextMonth: 'Следующий месяц',
     nextYear: 'Следующий год',
     today: 'Сегодня',
+    selected: 'Выбранная дата',
   },
   ui: {
     activity: {
@@ -638,7 +640,7 @@ export default {
     },
     categoryTree: { showPercent: 'Показывать проценты' },
     selectCategories: {
-      chooseTag: 'Выберите тег…',
+      chooseTag: 'Выберите категорию…',
       customRegex: 'Своё регулярное выражение',
       useExisting: 'Использовать существующие категории',
     },
@@ -707,6 +709,7 @@ export default {
       duration: 'Длительность',
       key: 'Ключ',
       value: 'Значение',
+      endBeforeStart: 'Конец раньше начала. Исправьте время, чтобы сохранить.',
     },
     visualizations: { bundleIds: 'Идентификаторы bundle' },
     eventList: {

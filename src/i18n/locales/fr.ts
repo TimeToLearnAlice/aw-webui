@@ -260,7 +260,7 @@ export default {
       category: 'Catégorie',
       all: 'Tout',
       categoryHelp:
-        'Saisissez le nom de la catégorie dans vos règles de catégorisation AW, ou utilisez Tout pour le temps total.',
+        'Saisissez le nom de la catégorie dans vos règles de catégorisation AW, ou utilisez « All » pour le temps total.',
       thresholds: 'Seuils',
       thresholdsPlaceholder: 'p. ex. 60, 120, 240',
       thresholdsHelp:
@@ -487,6 +487,7 @@ export default {
     invalidForm: 'Saisie du formulaire invalide : {errors}',
     errIdNotUnique: 'L’ID n’est pas unique',
     errMissingId: 'ID manquant',
+    errIdReserved: '"default" est réservé',
     errMissingName: 'Nom manquant',
   },
   activityView: {
@@ -635,6 +636,7 @@ export default {
     nextMonth: 'Mois suivant',
     nextYear: 'Année suivante',
     today: 'Aujourd’hui',
+    selected: 'Date sélectionnée',
   },
   ui: {
     activity: {
@@ -657,7 +659,7 @@ export default {
     },
     categoryTree: { showPercent: 'Afficher le pourcentage' },
     selectCategories: {
-      chooseTag: 'Choisir un tag...',
+      chooseTag: 'Choisir une catégorie...',
       customRegex: 'Regex personnalisée',
       useExisting: 'Utiliser les catégories existantes',
     },
@@ -728,6 +730,7 @@ export default {
       duration: 'Durée',
       key: 'Clé',
       value: 'Valeur',
+      endBeforeStart: 'La fin est antérieure au début. Corrigez les heures pour enregistrer.',
     },
     visualizations: { bundleIds: 'Identifiants de bundle' },
     eventList: {

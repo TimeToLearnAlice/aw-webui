@@ -477,6 +477,7 @@ export default {
     invalidForm: 'فارم کا ان پٹ غلط ہے: {errors}',
     errIdNotUnique: 'ID منفرد نہیں ہے',
     errMissingId: 'ID موجود نہیں',
+    errIdReserved: '"default" محفوظ ہے',
     errMissingName: 'نام موجود نہیں',
   },
   activityView: {
@@ -623,6 +624,7 @@ export default {
     nextMonth: 'اگلا مہینہ',
     nextYear: 'اگلا سال',
     today: 'آج',
+    selected: 'منتخب تاریخ',
   },
   ui: {
     activity: {
@@ -645,7 +647,7 @@ export default {
     },
     categoryTree: { showPercent: 'فیصد دکھائیں' },
     selectCategories: {
-      chooseTag: 'ٹیگ منتخب کریں...',
+      chooseTag: 'زمرہ منتخب کریں...',
       customRegex: 'حسب ضرورت regex',
       useExisting: 'موجودہ زمرے استعمال کریں',
     },
@@ -716,6 +718,7 @@ export default {
       duration: 'دورانیہ',
       key: 'کلید',
       value: 'قدر',
+      endBeforeStart: 'اختتام آغاز سے پہلے ہے۔ محفوظ کرنے کے لیے اوقات درست کریں۔',
     },
     visualizations: { bundleIds: 'بنڈل IDs' },
     eventList: {

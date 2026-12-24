@@ -257,7 +257,7 @@ export default {
       category: 'Kategoria',
       all: 'Yote',
       categoryHelp:
-        'Oanisha jina la kategoria katika sheria zako za upangaji wa AW, au tumia Yote kwa wakati wote.',
+        'Oanisha jina la kategoria katika sheria zako za upangaji wa AW, au tumia "All" kwa wakati wote.',
       thresholds: 'Vizingiti',
       thresholdsPlaceholder: 'mfano 60, 120, 240',
       thresholdsHelp:
@@ -479,6 +479,7 @@ export default {
     invalidForm: 'Ingizo batili la fomu: {errors}',
     errIdNotUnique: 'Kitambulisho si cha kipekee',
     errMissingId: 'Kitambulisho kinakosekana',
+    errIdReserved: '"default" imehifadhiwa',
     errMissingName: 'Jina linakosekana',
   },
   activityView: {
@@ -625,6 +626,7 @@ export default {
     nextMonth: 'Mwezi ujao',
     nextYear: 'Mwaka ujao',
     today: 'Leo',
+    selected: 'Tarehe iliyochaguliwa',
   },
   ui: {
     activity: {
@@ -647,7 +649,7 @@ export default {
     },
     categoryTree: { showPercent: 'Onyesha asilimia' },
     selectCategories: {
-      chooseTag: 'Chagua lebo...',
+      chooseTag: 'Chagua kategoria...',
       customRegex: 'Regex maalum',
       useExisting: 'Tumia kategoria zilizopo',
     },
@@ -719,6 +721,7 @@ export default {
       duration: 'Muda',
       key: 'Ufunguo',
       value: 'Thamani',
+      endBeforeStart: 'Mwisho uko kabla ya mwanzo. Rekebisha nyakati ili kuhifadhi.',
     },
     visualizations: { bundleIds: 'Vitambulisho vya Bundle' },
     eventList: {

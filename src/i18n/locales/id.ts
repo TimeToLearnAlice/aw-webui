@@ -255,7 +255,7 @@ export default {
       category: 'Kategori',
       all: 'Semua',
       categoryHelp:
-        'Cocokkan nama kategori di aturan pengategorian AW Anda, atau gunakan Semua untuk total waktu.',
+        'Cocokkan nama kategori di aturan pengategorian AW Anda, atau gunakan "All" untuk total waktu.',
       thresholds: 'Ambang batas',
       thresholdsPlaceholder: 'mis. 60, 120, 240',
       thresholdsHelp:
@@ -477,6 +477,7 @@ export default {
     invalidForm: 'Input formulir tidak valid: {errors}',
     errIdNotUnique: 'ID tidak unik',
     errMissingId: 'ID belum diisi',
+    errIdReserved: '"default" dicadangkan',
     errMissingName: 'Nama belum diisi',
   },
   activityView: {
@@ -623,6 +624,7 @@ export default {
     nextMonth: 'Bulan berikutnya',
     nextYear: 'Tahun berikutnya',
     today: 'Hari ini',
+    selected: 'Tanggal yang dipilih',
   },
   ui: {
     activity: {
@@ -645,7 +647,7 @@ export default {
     },
     categoryTree: { showPercent: 'Tampilkan persen' },
     selectCategories: {
-      chooseTag: 'Pilih tag...',
+      chooseTag: 'Pilih kategori...',
       customRegex: 'Regex kustom',
       useExisting: 'Gunakan kategori yang ada',
     },
@@ -716,6 +718,7 @@ export default {
       duration: 'Durasi',
       key: 'Kunci',
       value: 'Nilai',
+      endBeforeStart: 'Akhir berada sebelum awal. Perbaiki waktunya untuk menyimpan.',
     },
     visualizations: { bundleIds: 'ID Bundle' },
     eventList: {
