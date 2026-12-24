@@ -755,6 +755,71 @@ describe('CategoryEditModal collision feedback', () => {
   });
 });
 
+describe('CategoryEditModal default priority placeholder', () => {
+  const placeholder = parent =>
+    CategoryEditModal.computed.priorityPlaceholder.call({
+      editing: { parent },
+      $t: key => (key === 'settings.categorization.priorityDefault' ? 'Default' : key),
+    });
+
+  test.each([
+    [[], 'Default (10)'],
+    [['Work'], 'Default (20)'],
+    [['Work', 'Programming'], 'Default (30)'],
+    [[null], 'Default (10)'],
+    [null, 'Default (10)'],
+  ])('with parent %j shows %s', (parent, expected) => {
+    expect(placeholder(parent)).toBe(expected);
+  });
+
+  test('follows the parent picker in the mounted modal', async () => {
+    const localVue = createLocalVue();
+    localVue.use(BootstrapVue);
+    localVue.use(PiniaVuePlugin);
+    const pinia = createPinia();
+    setActivePinia(pinia);
+    const store = useCategoryStore();
+    store.load([
+      { name: ['Work'], rule: { type: 'none' } },
+      { name: ['Work', 'Programming'], rule: { type: 'regex', regex: 'vim' } },
+    ]);
+    const categoryId = store.get_category(['Work', 'Programming']).id;
+    const wrapper = mount(CategoryEditModal, {
+      localVue,
+      pinia,
+      propsData: { categoryId },
+      mocks: {
+        $t: key =>
+          key === 'settings.categorization.priorityDefault'
+            ? en.settings.categorization.priorityDefault
+            : key,
+      },
+      stubs: {
+        'color-picker': true,
+        icon: true,
+        'b-modal': { extends: BModal, props: { static: { default: true } } },
+      },
+    });
+    try {
+      await localVue.nextTick();
+      await new Promise(resolve => setTimeout(resolve, 0));
+      const priorityInput = () =>
+        wrapper
+          .findAllComponents({ name: 'BInputGroup' })
+          .wrappers.find(group => group.text().includes('settings.categorization.priority'))
+          .find('input').element as HTMLInputElement;
+      expect(priorityInput().placeholder).toBe('Default (20)');
+      expect(priorityInput().value).toBe('');
+
+      (wrapper.vm as any).editing.parent = [];
+      await localVue.nextTick();
+      expect(priorityInput().placeholder).toBe('Default (10)');
+    } finally {
+      wrapper.destroy();
+    }
+  });
+});
+
 // The score only shows up in the Score visualization, which is not part of the
 // default views, so the editor says where to find it.
 // See https://github.com/ActivityWatch/aw-webui/issues/1364
@@ -801,7 +866,7 @@ describe('CategoryEditModal score hint', () => {
       expect(hintOf(wrapper, categoryId).text()).toBe(
         'Scores add up in the Score visualization. To show it on the Activity page, ' +
           'click Edit view, then Add visualization, and choose Score from the new ' +
-          'panel’s settings menu.'
+          'panel’s settings menu. Click Save to keep it.'
       );
     } finally {
       wrapper.destroy();
@@ -844,6 +909,7 @@ describe('CategoryEditModal score hint', () => {
         de.nav.activity,
         de.activityView.editView,
         de.activityView.addVisualization,
+        de.activityView.save,
       ]) {
         expect(hint).toContain(`„${label}“`);
       }
