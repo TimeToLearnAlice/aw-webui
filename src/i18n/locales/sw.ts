@@ -187,6 +187,8 @@ export default {
       importSetPrompt: 'Ungependa kutumia vipi seti iliyoingizwa "{id}"?',
       importReplace: 'Tumia badala ya yangu',
       importAddOnTop: 'Ongeza juu ya yangu',
+      matchesAll:
+        '"{category}" inalingana na kila kitu na kuchukua muda wa kategoria nyingine. Ondoa | ya ziada kwenye muundo wake:',
       unsavedChanges: 'Una mabadiliko ambayo hayajahifadhiwa!',
       discard: 'Tupa',
       addCategory: 'Ongeza kategoria',
@@ -959,6 +961,7 @@ export default {
       zeroFound: 'Matukio {count} ya muda sifuri yafuatayo yalipatikana:',
     },
     categoryEditor: {
+      blankAlternative: 'Inalingana na kila kitu: ondoa | ya ziada',
       editTitle: 'Hariri kategoria',
       name: 'Jina',
       parent: 'Mzazi',

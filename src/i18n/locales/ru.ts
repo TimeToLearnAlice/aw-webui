@@ -238,6 +238,8 @@ export default {
       importSetPrompt: 'Как применить импортированный набор «{id}»?',
       importReplace: 'Использовать вместо моего',
       importAddOnTop: 'Добавить поверх моего',
+      matchesAll:
+        '«{category}» совпадает со всем и забирает время других категорий. Удалите лишний | из шаблона:',
       unsavedChanges: 'Есть несохранённые изменения!',
       discard: 'Отбросить',
       addCategory: 'Добавить категорию',
@@ -946,6 +948,7 @@ export default {
       zeroFound: 'Найдено событий нулевой длительности: {count}:',
     },
     categoryEditor: {
+      blankAlternative: 'Совпадает со всем: удалите лишний |',
       editTitle: 'Редактирование категории',
       name: 'Название',
       parent: 'Родитель',

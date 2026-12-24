@@ -1,4 +1,4 @@
-import { validateRegex, isRegexBroad } from '~/util/validate';
+import { validateRegex, isRegexBroad, matchesAllByBlankAlternative } from '~/util/validate';
 
 describe('validateRegex', () => {
   test('accepts valid patterns', () => {
@@ -153,5 +153,30 @@ describe('isRegexBroad', () => {
   test('does not flag specific patterns as broad', () => {
     expect(isRegexBroad('Notepad\\+\\+')).toBe(false);
     expect(isRegexBroad('MySpecificApp')).toBe(false);
+  });
+});
+
+describe('matchesAllByBlankAlternative', () => {
+  test.each(['VLC|mpv|', '|VLC', 'VLC||mpv', 'VLC| ', 'VLC | | mpv', '(VLC|)', '(|VLC)', 'a\\\\|'])(
+    'flags %s',
+    re => {
+      expect(matchesAllByBlankAlternative(re)).toBe(true);
+    }
+  );
+
+  test.each([
+    'VLC|mpv',
+    'VLC | mpv',
+    'Notepad\\|',
+    'C[|]',
+    '[]|]foo',
+    'colou?r(ed|)',
+    '.*',
+    '',
+    ' ',
+    'VLC|(',
+    undefined,
+  ])('leaves %s alone', re => {
+    expect(matchesAllByBlankAlternative(re)).toBe(false);
   });
 });

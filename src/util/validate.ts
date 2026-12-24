@@ -442,3 +442,14 @@ export function isRegexBroad(re: string | RegExp) {
     'THIS STRING SHOULD PROBABLY NOT MATCH: ' + alphabet + alphabet.toUpperCase() + numbers
   );
 }
+
+export function matchesAllByBlankAlternative(re: unknown): boolean {
+  // True for patterns such as "VLC|mpv|": nothing (or only spaces) stands on one
+  // side of a "|", so the rule matches every event and takes the time of all
+  // other categories at its level or above. Never intended, unlike ".*", which
+  // makes a useful catch-all category.
+  if (typeof re !== 'string' || re.trim() === '' || !validateRegex(re)) return false;
+  // Escaped characters and character classes can contain a literal "|".
+  const bare = re.replace(/\\./g, 'x').replace(/\[\^?\]?[^\]]*\]/g, 'x');
+  return /(^|[|(])\s*\||\|\s*($|\))/.test(bare) && isRegexBroad(re);
+}

@@ -754,3 +754,14 @@ describe('CategoryEditModal collision feedback', () => {
     expect(en.ui.categoryEditor.descendantTaken).toContain('{path}');
   });
 });
+
+describe('CategoryEditModal pattern that matches everything', () => {
+  const blankAlternative = rule =>
+    CategoryEditModal.computed.blankAlternative.call({ editing: { rule } });
+
+  test('is called out while it is typed', () => {
+    expect(blankAlternative({ type: 'regex', regex: 'VLC|mpv|' })).toBe(true);
+    expect(blankAlternative({ type: 'regex', regex: 'VLC|mpv' })).toBe(false);
+    expect(blankAlternative({ type: 'none', regex: 'VLC|' })).toBe(false);
+  });
+});

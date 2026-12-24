@@ -189,6 +189,8 @@ export default {
       importSetPrompt: 'Como você deseja aplicar o conjunto importado “{id}”?',
       importReplace: 'Usar no lugar do meu',
       importAddOnTop: 'Adicionar sobre o meu',
+      matchesAll:
+        '"{category}" corresponde a tudo e toma o tempo de outras categorias. Remova o | extra do padrão:',
       unsavedChanges: 'Você tem alterações não salvas!',
       discard: 'Descartar',
       addCategory: 'Adicionar categoria',
@@ -964,6 +966,7 @@ export default {
       zeroFound: 'Os seguintes {count} eventos com duração zero foram encontrados:',
     },
     categoryEditor: {
+      blankAlternative: 'Corresponde a tudo: remova o | extra',
       editTitle: 'Editar categoria',
       name: 'Nome',
       parent: 'Categoria pai',

@@ -27,7 +27,8 @@ b-modal(id="edit" ref="edit" :title="$t('ui.categoryEditor.editTitle')" @show="r
         div.flex-grow-1
           small.text-right
             div.text-danger(v-if="!validPattern") {{ $t('settings.activePattern.invalid') }}
-            div.text-warning(v-if="validPattern && broad_pattern") {{ $t('settings.activePattern.tooBroad') }}
+            div.text-warning(v-if="blankAlternative") {{ $t('ui.categoryEditor.blankAlternative') }}
+            div.text-warning(v-else-if="validPattern && broad_pattern") {{ $t('settings.activePattern.tooBroad') }}
       div.mt-2
         small.text-muted {{ $t('ui.categoryEditor.matchFields') }}
         div.d-flex.flex-wrap
@@ -88,7 +89,7 @@ import _ from 'lodash';
 import ColorPicker from '~/components/ColorPicker.vue';
 import { parseCategoryScore } from '~/util/categoryScore';
 import { useCategoryStore } from '~/stores/categories';
-import { validateRegex, isRegexBroad } from '~/util/validate';
+import { validateRegex, isRegexBroad, matchesAllByBlankAlternative } from '~/util/validate';
 import { CANONICAL_SELECT_KEYS, normalizeSelectKeys, isEmptyCategoryParent } from '~/util/classes';
 
 import 'vue-awesome/icons/trash';
@@ -189,6 +190,11 @@ export default {
     },
     broad_pattern: function () {
       return this.editing.rule.type === 'regex' && isRegexBroad(this.editing.rule.regex || '');
+    },
+    blankAlternative: function () {
+      return (
+        this.editing.rule.type === 'regex' && matchesAllByBlankAlternative(this.editing.rule.regex)
+      );
     },
     nameTaken: function () {
       return this.nameCollision !== null;

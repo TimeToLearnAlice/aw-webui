@@ -188,6 +188,8 @@ export default {
       importSetPrompt: '¿Cómo desea aplicar el conjunto importado «{id}»?',
       importReplace: 'Usar en lugar del mío',
       importAddOnTop: 'Añadir encima del mío',
+      matchesAll:
+        '«{category}» coincide con todo y se queda con el tiempo de otras categorías. Quita el | sobrante de su patrón:',
       unsavedChanges: '¡Hay cambios sin guardar!',
       discard: 'Descartar',
       addCategory: 'Añadir categoría',
@@ -963,6 +965,7 @@ export default {
       zeroFound: 'Se encontraron los siguientes {count} eventos de duración cero:',
     },
     categoryEditor: {
+      blankAlternative: 'Coincide con todo: quita el | sobrante',
       editTitle: 'Editar categoría',
       name: 'Nombre',
       parent: 'Categoría principal',
