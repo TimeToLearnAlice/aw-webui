@@ -116,6 +116,10 @@ export default {
       groupGranularity: '짧은 이벤트 묶기(초)',
       groupGranularityHelp:
         '연속된 짧은 이벤트를 이 길이 단위로 묶습니다. 0으로 설정하면 묶지 않습니다. 타임라인의 기간 필터는 이와 별개이며 묶기 전에 이벤트를 걸러냅니다.',
+      timeFormat: '시간 형식',
+      timeFormat24h: '24시간제(13:00)',
+      timeFormat12h: '12시간제(1:00 PM)',
+      timeFormatHelp: '타임라인 축과 이벤트 도구 설명에 시각을 표시하는 방식입니다.',
     },
     landingPage: {
       title: '시작 페이지',
@@ -999,6 +1003,8 @@ export default {
       score: '점수',
       invalidScore:
         "유한한 숫자를 입력하거나 '부모 점수 상속'을 선택하세요. 1,125 대신 소수는 1.125, 정수는 1125로 입력하세요.",
+      scoreHint:
+        "점수는 '{score}' 시각화에 합산됩니다. '{activity}' 페이지에 표시하려면 '{editView}' 버튼과 '{addVisualization}' 버튼을 차례로 클릭한 다음, 새 패널의 설정 메뉴에서 '{score}' 항목을 선택하세요. 유지하려면 '{save}' 버튼을 클릭하세요.",
       descendantTaken:
         '하위 카테고리가 옮겨질 위치 {path}이(가) 이미 있습니다. 먼저 그 카테고리의 이름을 바꾸거나 옮기세요.',
       remove: '카테고리 삭제',
