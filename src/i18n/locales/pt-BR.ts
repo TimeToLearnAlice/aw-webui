@@ -113,6 +113,11 @@ export default {
       groupGranularity: 'Agrupar eventos curtos (segundos)',
       groupGranularityHelp:
         'Combina eventos curtos consecutivos em grupos com esta duração. Defina 0 para desativar o agrupamento. O filtro de duração da linha do tempo permanece independente e remove eventos antes do agrupamento.',
+      timeFormat: 'Formato de hora',
+      timeFormat24h: '24 horas (13:00)',
+      timeFormat12h: '12 horas (1:00 PM)',
+      timeFormatHelp:
+        'Como os horários são exibidos no eixo da linha do tempo e nas dicas dos eventos.',
     },
     landingPage: {
       title: 'Página inicial',
@@ -982,6 +987,8 @@ export default {
       score: 'Pontuação',
       invalidScore:
         'Insira um número finito ou escolha “Herdar pontuação da categoria pai”. Em vez de 1,125, use 1.125 para um decimal ou 1125 para um número inteiro.',
+      scoreHint:
+        'As pontuações são somadas na visualização “{score}”. Para exibi-la na página “{activity}”, clique em “{editView}”, depois em “{addVisualization}”, e escolha “{score}” no menu de configurações do novo painel. Clique em “{save}” para mantê-la.',
       descendantTaken:
         'Uma subcategoria seria movida para {path}, que já existe. Renomeie ou mova essa categoria primeiro.',
       remove: 'Remover categoria',

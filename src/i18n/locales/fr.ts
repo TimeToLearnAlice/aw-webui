@@ -113,6 +113,11 @@ export default {
       groupGranularity: 'Regrouper les événements courts (secondes)',
       groupGranularityHelp:
         'Regroupe les événements courts consécutifs en groupes de cette durée. La valeur 0 désactive le regroupement. Le filtre de durée de la chronologie reste indépendant et retire les événements avant le regroupement.',
+      timeFormat: 'Format de l’heure',
+      timeFormat24h: '24 heures (13:00)',
+      timeFormat12h: '12 heures (1:00 PM)',
+      timeFormatHelp:
+        'Comment les heures sont affichées sur l’axe de la chronologie et dans les infobulles des événements.',
     },
     landingPage: {
       title: 'Page d’accueil',
@@ -988,6 +993,8 @@ export default {
       score: 'Score',
       invalidScore:
         'Saisissez un nombre fini ou choisissez Hériter du score du parent. Au lieu de 1,125, utilisez 1.125 pour un nombre décimal ou 1125 pour un entier.',
+      scoreHint:
+        'Les scores sont additionnés dans la visualisation {score}. Pour l’afficher sur la page {activity}, cliquez sur {editView}, puis sur {addVisualization}, et choisissez {score} dans le menu des paramètres du nouveau panneau. Cliquez sur {save} pour la conserver.',
       remove: 'Supprimer la catégorie',
       noRule: 'Aucune règle',
       none: 'Aucun',
