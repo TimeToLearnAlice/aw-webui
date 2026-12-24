@@ -113,6 +113,10 @@ export default {
       groupGranularity: '短いイベントをまとめる（秒）',
       groupGranularityHelp:
         '連続する短いイベントをこの長さのグループにまとめます。0にすると無効になります。タイムラインの時間フィルターは独立して動作し、グループ化する前にイベントを除外します。',
+      timeFormat: '時刻の形式',
+      timeFormat24h: '24時間制 (13:00)',
+      timeFormat12h: '12時間制 (1:00 PM)',
+      timeFormatHelp: 'タイムラインの時間軸とイベントのツールチップでの時刻の表示方法です。',
     },
     landingPage: {
       title: '起動時のページ',
@@ -971,6 +975,8 @@ export default {
       score: 'スコア',
       invalidScore:
         '有限の数値を入力するか、「親のスコアを継承」を選んでください。 1,125 の代わりに、小数なら 1.125、整数なら 1125 と入力してください。',
+      scoreHint:
+        'スコアは「{score}」ビジュアライゼーションで集計されます。「{activity}」ページに表示するには、「{editView}」、「{addVisualization}」の順にクリックし、新しいパネルの設定メニューから「{score}」を選んでください。最後に「{save}」をクリックすると、変更が保存されます。',
       descendantTaken:
         'サブカテゴリの移動先 {path} は既に存在します。先にそのカテゴリの名前を変更するか移動してください。',
       remove: 'カテゴリを削除',

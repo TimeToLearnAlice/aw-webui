@@ -109,6 +109,11 @@ export default {
       groupGranularity: 'Kurze Ereignisse gruppieren (Sekunden)',
       groupGranularityHelp:
         'Fasst aufeinanderfolgende kurze Ereignisse in Gruppen dieser Dauer zusammen. 0 deaktiviert die Gruppierung. Der Dauerfilter der Zeitleiste bleibt unabhängig und entfernt Ereignisse vor der Gruppierung.',
+      timeFormat: 'Zeitformat',
+      timeFormat24h: '24-Stunden (13:00)',
+      timeFormat12h: '12-Stunden (1:00 PM)',
+      timeFormatHelp:
+        'Wie Uhrzeiten auf der Zeitachse und in den Ereignis-Tooltips angezeigt werden.',
     },
     landingPage: {
       title: 'Einstiegsseite',
@@ -992,6 +997,8 @@ export default {
       score: 'Score',
       invalidScore:
         'Gib eine endliche Zahl ein oder wähle „Score der übergeordneten Kategorie erben“. Verwende statt 1,125 die Schreibweise 1.125 für eine Dezimalzahl oder 1125 für eine ganze Zahl.',
+      scoreHint:
+        'Die Scores werden in der Visualisierung „{score}“ zusammengezählt. Um sie auf der Seite „{activity}“ anzuzeigen, klicke auf „{editView}“, dann auf „{addVisualization}“, und wähle im Einstellungsmenü des neuen Felds „{score}“. Klicke zum Schluss auf „{save}“, damit sie erhalten bleibt.',
       remove: 'Kategorie entfernen',
       noRule: 'Keine Regel',
       none: 'Keine',

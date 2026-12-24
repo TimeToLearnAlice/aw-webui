@@ -116,6 +116,10 @@ export default {
       groupGranularity: '合併短事件（秒）',
       groupGranularityHelp:
         '將連續的短事件合併為此時長的群組。設為 0 可停用合併。時間軸時長篩選器獨立運作，會在合併前先移除事件。',
+      timeFormat: '時間格式',
+      timeFormat24h: '24 小時制（13:00）',
+      timeFormat12h: '12 小時制（1:00 PM）',
+      timeFormatHelp: '時間軸刻度與事件提示中的時間顯示方式。',
     },
     landingPage: {
       title: '起始頁',
@@ -979,6 +983,8 @@ export default {
       score: '分數',
       invalidScore:
         '請輸入有限數值，或選擇「繼承上層分類分數」。小數請輸入 1.125，整數請輸入 1125，請勿使用 1,125。',
+      scoreHint:
+        '分數會在「{score}」視覺化中加總。若要在「{activity}」頁面顯示，請點選「{editView}」，再點選「{addVisualization}」，然後在新面板的設定選單中選擇「{score}」。點選「{save}」即可保留。',
       descendantTaken: '子分類將被移至 {path}，但該分類已存在。請先重新命名或移動該分類。',
       remove: '移除分類',
       noRule: '無規則',
