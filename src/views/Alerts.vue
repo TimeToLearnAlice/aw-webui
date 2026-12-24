@@ -22,7 +22,7 @@ div
     div {{ $t('ui.alerts.goalName') }}: {{ alert.name }}
     div {{ $t('ui.alerts.category') }}: {{ alert.category.join(" > ") }}
     div {{ $t('ui.alerts.current') }}: {{ alertTime(alert.category) | friendlyduration }} / {{alert.goal}} {{ $t('ui.alerts.minutes') }}
-      span(v-if="alertTime(alert.category) >= alert.goal")
+      span(v-if="alertTime(alert.category) >= alert.goal * 60")
         icon.text-success(name="check")
       span(v-else)
         icon.text-muted(name="times")
@@ -88,7 +88,7 @@ export default {
       // Set while an add/delete is being persisted, to block duplicate writes.
       saving: false,
 
-      alert_times: {},
+      alert_times: [],
 
       error: '',
 
@@ -113,11 +113,11 @@ export default {
     alertTime: function () {
       return cat => {
         let time = 0;
-        _.map(Object.entries(this.alert_times), ([c, t]) => {
-          if (c.startsWith(cat.join(','))) {
-            if (typeof t === 'number') time += t;
+        for (const { category, duration } of this.alert_times) {
+          if (cat.every((segment, index) => category[index] === segment)) {
+            time += duration;
           }
-        });
+        }
         return time;
       };
     },
@@ -140,11 +140,23 @@ export default {
     );
     this.hostname = this.hostnames[0];
   },
+  beforeDestroy: function () {
+    // Stop auto-refresh when leaving the view, or check() keeps querying every 10s.
+    clearInterval(this.running_interval);
+    this.running_interval = null;
+  },
   methods: {
     addAlert: async function () {
       const goal = cleanAlertGoal(this.editing_alert);
       if (goal === null) {
         this.error = 'A goal needs a name, a category, and a positive number of minutes.';
+        return;
+      }
+      // Goals are identified by name (delete filters on it, and it is the list
+      // key), so a second goal with the same name would be deleted along with
+      // the first.
+      if (this.alerts.some(a => a.name === goal.name)) {
+        this.error = `A goal named "${goal.name}" already exists. Choose a different name.`;
         return;
       }
       if (await this.persistAlerts(this.alerts.concat(goal))) {
@@ -233,14 +245,13 @@ export default {
         this.status = null;
       }
 
-      const grouped = _.groupBy(this.events, e => e.data.$category);
-      const sumCats = Object.fromEntries(
-        _.map(Object.entries(grouped), entry => {
-          const [group, events] = entry;
-          return [group.split(','), _.sumBy(events, 'duration')];
-        })
-      );
-      this.alert_times = sumCats;
+      // JSON keys preserve segment boundaries, including commas inside names.
+      const categorized = this.events.filter(e => Array.isArray(e.data.$category));
+      const grouped = _.groupBy(categorized, e => JSON.stringify(e.data.$category));
+      this.alert_times = Object.values(grouped).map(events => ({
+        category: events[0].data.$category,
+        duration: _.sumBy(events, 'duration'),
+      }));
 
       this.last_updated = new Date();
     },

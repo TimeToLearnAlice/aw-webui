@@ -55,17 +55,6 @@ export default {
     disabled: 'معطّل',
     home: 'الرئيسية',
     language: 'اللغة',
-    languageUk: 'Українська',
-    languageEn: 'English',
-    languageDe: 'Deutsch',
-    languageRu: 'Русский',
-    languageSv: 'Svenska',
-    languageZhCN: '简体中文',
-    languageEs: 'Español',
-    languageAr: 'العربية',
-    languageHi: 'हिन्दी',
-    languageJa: '日本語',
-    languageFr: 'Français',
     rangeTo: 'إلى',
     last7d: 'آخر 7 أيام',
     last30d: 'آخر 30 يومًا',
@@ -82,6 +71,20 @@ export default {
     uncategorized: 'غير مصنّف',
     requiresAfk: 'يتطلب aw-watcher-afk',
     unknown: 'غير معروف',
+  },
+  categoryNames: {
+    work: 'العمل',
+    programming: 'البرمجة',
+    image: 'الصور',
+    video: 'الفيديو',
+    audio: 'الصوت',
+    media: 'الوسائط',
+    games: 'الألعاب',
+    socialMedia: 'وسائل التواصل الاجتماعي',
+    music: 'الموسيقى',
+    comms: 'التواصل',
+    im: 'المراسلة الفورية',
+    email: 'البريد الإلكتروني',
   },
   notFound: {
     title: 'عذرًا، لم يتم العثور على هذه الصفحة!',
@@ -106,6 +109,9 @@ export default {
     timelineDuration: {
       title: 'القيمة الافتراضية للمدة',
       help: 'المدة الافتراضية المستخدمة لخيار "عرض آخر" في عرض الجدول الزمني.',
+      groupGranularity: 'تجميع الأحداث القصيرة (بالثواني)',
+      groupGranularityHelp:
+        'يجمع الأحداث القصيرة المتتالية في مجموعات بهذه المدة. اضبط القيمة على 0 لإيقاف التجميع. يظل مرشّح المدة في الخط الزمني مستقلاً ويزيل الأحداث قبل التجميع.',
     },
     landingPage: {
       title: 'صفحة البداية',
@@ -204,6 +210,10 @@ export default {
       switchUnsavedConfirm:
         'لديك تغييرات غير محفوظة. هل تريد تبديل المجموعات على أي حال؟ (ستُتجاهل التغييرات)',
     },
+    supporter: {
+      title: 'أنا أدعم ActivityWatch بالفعل',
+      help: 'يخفي التنبيهات داخل التطبيق التي تطلب دعم ActivityWatch. على أساس الثقة: يُحفظ على خادمك المحلي فقط، ولا يُتحقق منه ولا يُرسل أي شيء.',
+    },
     developer: {
       title: 'إعدادات المطوّر',
       note: 'ملاحظة:',
@@ -242,7 +252,7 @@ export default {
       labelPlaceholder: 'مثال: العمل',
       category: 'الفئة',
       all: 'الكل',
-      categoryHelp: 'طابق اسم الفئة في قواعد التصنيف في AW، أو استخدم "الكل" للوقت الإجمالي.',
+      categoryHelp: 'طابق اسم الفئة في قواعد التصنيف في AW، أو استخدم "All" للوقت الإجمالي.',
       thresholds: 'الحدود',
       thresholdsPlaceholder: 'مثال: 60، 120، 240',
       thresholdsHelp: 'دقائق صحيحة موجبة مفصولة بفواصل. يُطلق إشعار عند تجاوز كل حد.',
@@ -370,6 +380,12 @@ export default {
     exportFailed: 'فشل التصدير: {error}',
   },
   activity: {
+    watcherLiveness: {
+      stopped: 'توقف watcher:',
+      lastReported: 'آخر تقرير من {name} كان {ago}.',
+      hint: 'تحقق من أيقونة شريط المهام أو {link}.',
+      restart: 'أعد تشغيل watcher',
+    },
     title: 'النشاط',
     browserAllowlistMiss:
       'لا توجد نافذة متصفح مطابقة لهذه الفترة. إذا كنت تتصفح باستخدام نسخة مشتقة من Chromium/Firefox، فقد لا يكون اسم تطبيقها معروفًا بعد.',
@@ -379,7 +395,15 @@ export default {
     allDevices: 'جميع الأجهزة',
     allDevicesCount: 'جميع الأجهزة ({count})',
     onlyThisDevice: 'فقط',
-    multideviceNote: 'بيانات المتصفح وساعة الإيقاف متاحة فقط عند عرض جهاز واحد.',
+    multideviceNote: 'بيانات ساعة الإيقاف متاحة فقط عند عرض جهاز واحد.',
+    deviceBreakdownTooltip:
+      'الوقت النشط لكل جهاز. عند تداخل الأجهزة، يُحتسب الوقت مرة واحدة للجهاز المدرج أولاً.',
+    overlapPriority: 'أولوية التداخل',
+    overlapPriorityHint:
+      'الأجهزة الأعلى في القائمة تفوز بحالات التداخل. استخدم الأسهم لتغيير الأولوية.',
+    moveDeviceUp: 'نقل {host} لأعلى',
+    moveDeviceDown: 'نقل {host} لأسفل',
+    overlap: 'تداخل',
     timeActive: 'مدة النشاط:',
     timeActiveTooltip:
       'مدة نشاط النوافذ في النطاق المُستعلَم عنه، بعد تطبيق عوامل التصفية أدناه. تعرض أعمدة مخطط الفترة وقت نشاط الجهاز الخام، لذا قد تكون أعلى قليلًا.',
@@ -404,6 +428,17 @@ export default {
     rangeStart: 'تاريخ البدء',
     rangeEnd: 'تاريخ الانتهاء',
     invalidRange: 'نطاق التاريخ في الرابط غير صالح، يتم عرض اليوم بدلًا منه.',
+    invalidUrlPeriod: 'التاريخ أو الفترة في الرابط غير صالحة.',
+    periodExactInterval: 'أوقات دقيقة',
+    intervalStart: 'وقت البدء',
+    intervalEnd: 'وقت الانتهاء (غير مشمول)',
+    invalidInterval: 'الفترة الزمنية في الرابط غير صالحة، يتم عرض اليوم بدلًا منها.',
+    intervalNonexistentTime: 'هذا الوقت غير موجود في منطقتك الزمنية (تُقدَّم الساعة).',
+    intervalAmbiguousTime:
+      'هذا الوقت يتكرر مرتين في منطقتك الزمنية (تُؤخَّر الساعة). اختر أيهما تريد استخدامه:',
+    intervalTooLong:
+      'يمكن أن تمتد الفترة الدقيقة 92 يومًا كحد أقصى؛ استخدم نطاق تاريخ للفترات الأطول.',
+    intervalEndAfterStart: 'يجب أن يكون وقت الانتهاء بعد وقت البدء.',
     diagnosticMissingWindow:
       'لا يوجد bucket للنوافذ لـ {host}. شغّل aw-watcher-window ثم حدّث هذه الصفحة.',
     diagnosticMissingAfk:
@@ -423,6 +458,9 @@ export default {
     filterAudibleTooltip:
       'إذا كانت النافذة النشطة علامة تبويب متصفح تُشغّل صوتًا، فسيتم احتسابها كنشطة. يتطلب watcher للمتصفح.',
     showCategory: 'عرض الفئة',
+    hideCategories: 'إخفاء الفئات',
+    hideCategoriesHelp:
+      'تُستبعد الفئات المخفية وفئاتها الفرعية من إجماليات النشاط وقوائم التطبيقات والفئات. في Android لا تُصفّى قوائم نطاقات المتصفح وعناوين URL. يُحفظ هذا الاختيار كإعداد افتراضي.',
     newViewTitle: 'عرض جديد',
     viewId: 'المعرّف',
     viewName: 'الاسم',
@@ -431,6 +469,7 @@ export default {
     invalidForm: 'إدخال النموذج غير صالح: {errors}',
     errIdNotUnique: 'المعرّف غير فريد',
     errMissingId: 'المعرّف مفقود',
+    errIdReserved: '"default" محجوز',
     errMissingName: 'الاسم مفقود',
   },
   activityView: {
@@ -460,9 +499,14 @@ export default {
     periodThisWeek: 'هذا الأسبوع',
     periodThisMonth: 'هذا الشهر',
     periodThisYear: 'هذه السنة',
+    periodSelectedDay: 'في اليوم المحدد',
+    periodSelectedWeek: 'في الأسبوع المحدد',
+    periodSelectedMonth: 'في الشهر المحدد',
+    periodSelectedYear: 'في السنة المحددة',
     periodLast7d: 'آخر 7 أيام',
     periodLast30d: 'آخر 30 يومًا',
     periodCustomRange: 'في النطاق المحدد',
+    periodExactInterval: 'في الفترة الزمنية المحددة',
     periodAllTime: 'إجمالًا',
   },
   visualizations: {
@@ -482,9 +526,9 @@ export default {
     topCategories: 'أكثر الفئات',
     categoryTree: 'شجرة الفئات',
     categorySunburst: 'مخطط Sunburst للفئات',
-    timelineBarchart: 'المخطط الزمني (مخطط أعمدة)',
+    timelineBarchart: 'أشرطة زمنية',
     sunburstClock: 'ساعة Sunburst',
-    dailyTimeline: 'المخطط الزمني اليومي (زمني)',
+    dailyTimeline: 'المخطط الزمني',
     customVis: 'تصور مرئي مخصص',
     score: 'النتيجة',
     topStopwatches: 'أكثر أحداث ساعة الإيقاف',
@@ -499,6 +543,7 @@ export default {
     noEvents: 'لا توجد أحداث تطابق المعايير المحددة. لم يتم تحديث المخطط الزمني.',
     scrollHint: 'مرّر للتكبير والتصغير، واسحب أو مرّر أفقيًا للتحريك، واستخدم مفاتيح الأسهم للتنقل',
     loading: 'جارٍ التحميل...',
+    categorizedRow: 'مصنّف',
   },
   stopwatch: {
     title: 'ساعة الإيقاف',
@@ -507,6 +552,7 @@ export default {
     aboutBody:
       'تتبّع الجلسات المسجّلة يدويًا إلى جانب التتبع التلقائي. لعرض إجماليات ساعة الإيقاف على لوحة المعلومات، افتح عرض النشاط، وانقر على تعديل العرض، ثم إضافة تصور مرئي واختر أكثر أحداث ساعة الإيقاف.',
     placeholder: 'على ماذا تعمل؟',
+    tagsLabel: 'الوسوم (مفصولة بفواصل)',
     noRunning: 'لا توجد ساعة إيقاف قيد التشغيل. ابدأ واحدة أعلاه لتتبّع العمل المركّز.',
     start: 'بدء',
     running: 'قيد التشغيل',
@@ -561,6 +607,19 @@ export default {
     help: 'مرّر للتنقل عبر الزمن (اضغط Shift للأيام الكاملة)، واسحب للتدوير، وانقر نقرًا مزدوجًا للانتقال إلى هناك. انقر على فئة لتمييزها.',
     keys: 'المفاتيح: ←/→ ساعة، ↑/↓ يوم، PgUp/PgDn أسبوع، N الآن، Esc إلغاء التمييز.',
   },
+  datepicker: {
+    noDateSelected: 'لم يتم تحديد تاريخ',
+    resetButton: 'إعادة تعيين',
+    calendar: 'التقويم',
+    nav: 'التنقل في التقويم',
+    prevYear: 'السنة السابقة',
+    prevMonth: 'الشهر السابق',
+    currentMonth: 'الشهر الحالي',
+    nextMonth: 'الشهر التالي',
+    nextYear: 'السنة التالية',
+    today: 'اليوم',
+    selected: 'التاريخ المحدد',
+  },
   ui: {
     activity: {
       missingView: 'هذا العرض ("{view}") غير موجود في لوحة المعلومات هذه.',
@@ -582,7 +641,7 @@ export default {
     },
     categoryTree: { showPercent: 'عرض النسبة المئوية' },
     selectCategories: {
-      chooseTag: 'اختر وسمًا...',
+      chooseTag: 'اختر فئة...',
       customRegex: 'regex مخصص',
       useExisting: 'استخدام الفئات الحالية',
     },
@@ -632,6 +691,10 @@ export default {
       quickDurations: 'مدد سريعة',
       startDate: 'تاريخ البدء',
       endDate: 'تاريخ الانتهاء (اختياري)',
+      startTime: 'وقت البدء',
+      endTime: 'وقت الانتهاء',
+      unresolvableTime:
+        'أحد الأوقات المحددة غير موجود أو يتكرر مرتين بسبب تغيير التوقيت الصيفي. يرجى تعديله.',
       optional: '(اختياري)',
       apply: 'تطبيق',
       refresh: 'تحديث',
@@ -648,6 +711,7 @@ export default {
       duration: 'المدة',
       key: 'المفتاح',
       value: 'القيمة',
+      endBeforeStart: 'النهاية قبل البداية. صحّح الأوقات للحفظ.',
     },
     visualizations: { bundleIds: 'معرّفات الحزم' },
     eventList: {
@@ -656,8 +720,12 @@ export default {
       expand: 'توسيع القائمة',
       condense: 'طيّ القائمة',
       edit: 'تعديل',
+      showMore: 'عرض {count} إضافية',
     },
     calendar: {
+      source: 'المصدر:',
+      categories: 'الفئات',
+      rawBucket: 'Bucket خام',
       bucket: 'Bucket:',
       show: 'عرض:',
       day: 'يوم',
@@ -806,6 +874,9 @@ export default {
       mostActiveDay: 'اليوم الأكثر نشاطًا',
       onThisDay: 'في هذا اليوم',
       timePerDay: 'الوقت في اليوم',
+      timePerWeek: 'الوقت في الأسبوع',
+      groupByDay: 'يوم',
+      groupByWeek: 'أسبوع',
       topChanges: 'أبرز التغييرات حسب الفئة',
       noData: 'لا توجد بيانات مصنفة للمقارنة.',
       uncategorized: 'غير مصنف',
@@ -888,6 +959,8 @@ export default {
       productivityScore: 'درجة الإنتاجية',
       inheritScore: 'وراثة درجة الأصل',
       score: 'الدرجة',
+      invalidScore:
+        'أدخل عددًا محدودًا أو اختر «وراثة درجة الأصل». بدلًا من 1,125، اكتب 1.125 للعدد العشري أو 1125 للعدد الصحيح.',
       remove: 'إزالة الفئة',
       noRule: 'بدون قاعدة',
       none: 'بلا',
@@ -901,6 +974,13 @@ export default {
       hide: 'إخفاء',
       bucketTools: 'هذا القسم لا يزال قيد التطوير',
       timelineExperiment: 'غير جاهز للإنتاج، لا يزال قيد التجربة',
+    },
+    notices: {
+      title: 'الإشعارات',
+      bell: 'الإشعارات',
+      bellUnseen: 'الإشعارات، جديد',
+      close: 'إغلاق',
+      empty: 'لا جديد الآن.',
     },
     release: {
       newAvailable: 'يتوفر إصدار جديد، v{version}، لـ',
@@ -940,10 +1020,16 @@ export default {
       none: 'بلا',
       groupByCategory: 'التجميع حسب الفئة',
       groupByBucketType: 'التجميع حسب نوع الـ bucket',
+      groupedEvents: '{count} أحداث · {duration}',
+      collapseGroups: 'طي المجموعات',
+      groupBreakdown: 'تفصيل الأنشطة',
       totalTime: 'الوقت الإجمالي',
       bucketsNoEvents: 'ستُخفى الـ buckets التي لا تحتوي على أحداث في النطاق المستعلم عنه.',
       editSaved: 'تم حفظ تعديلك. حدّث المخطط الزمني لرؤية التغيير.',
       editSavedTitle: 'تنبيه',
+      list: 'قائمة',
+      listShowing: 'عرض {shown} من {total} حدث',
+      showMore: 'عرض المزيد',
     },
     buckets: { id: 'المعرّف' },
     userPoll: {

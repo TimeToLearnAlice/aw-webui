@@ -66,23 +66,25 @@ describe('activeHistoryCacheKey', () => {
   });
 
   test('source discovery order does not affect the key', () => {
-    const a = [{ bid_afk: 'afk_a' }, { bid_afk: 'afk_b' }];
-    const b = [{ bid_afk: 'afk_b' }, { bid_afk: 'afk_a' }];
+    const a: any[] = [{ bid_afk: 'afk_a' }, { bid_afk: 'afk_b' }];
+    const b: any[] = [{ bid_afk: 'afk_b' }, { bid_afk: 'afk_a' }];
     expect(key({}, a)).toBe(key({}, b));
   });
 
   test('browser bucket order does not affect the key', () => {
-    const a = [{ bid_afk: 'afk', bid_browsers: ['b1', 'b2'] }];
-    const b = [{ bid_afk: 'afk', bid_browsers: ['b2', 'b1'] }];
+    const a: any[] = [{ bid_afk: 'afk', bid_browsers: ['b1', 'b2'] }];
+    const b: any[] = [{ bid_afk: 'afk', bid_browsers: ['b2', 'b1'] }];
     expect(key({}, a)).toBe(key({}, b));
   });
 
   test('a bare bucket id is equivalent to an AFK-only source', () => {
-    expect(key({}, ['afk_only'] as any)).toBe(key({}, [{ bid_afk: 'afk_only' }]));
+    expect(key({}, ['afk_only'] as any)).toBe(key({}, [{ bid_afk: 'afk_only' }] as any));
   });
 
   test('a missing browser list matches an empty one', () => {
-    expect(key({}, [{ bid_afk: 'afk' }])).toBe(key({}, [{ bid_afk: 'afk', bid_browsers: [] }]));
+    expect(key({}, [{ bid_afk: 'afk' }] as any)).toBe(
+      key({}, [{ bid_afk: 'afk', bid_browsers: [] }] as any)
+    );
   });
 
   test('an omitted filter_afk matches an explicit true', () => {
@@ -136,6 +138,21 @@ describe('selectPeriodsToQuery', () => {
     expect(
       selectPeriodsToQuery([past, yesterday, today], { [past]: [], [yesterday]: [] }, now)
     ).toEqual([today]);
+  });
+
+  test('refetches a closed period that was cached while it was still open (#1398)', () => {
+    const cached = { [past]: [], [yesterday]: [], [today]: [] };
+    const fetched_at = {
+      [past]: new Date('2026-09-09T00:00:00+00:00').getTime(), // fetched after it closed
+      [yesterday]: new Date('2026-09-09T12:00:00+00:00').getTime(), // half-way through the day
+    };
+    expect(selectPeriodsToQuery([past, yesterday], cached, now, fetched_at)).toEqual([yesterday]);
+  });
+
+  test('trusts a cached period with no recorded fetch time as complete', () => {
+    expect(
+      selectPeriodsToQuery([past, yesterday], { [past]: [], [yesterday]: [] }, now, {})
+    ).toEqual([]);
   });
 
   test('a cached empty result counts as cached', () => {

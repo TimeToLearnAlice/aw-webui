@@ -1,12 +1,14 @@
-import moment from 'moment';
-
 import { default_limit as DESKTOP_QUERY_EVENT_LIMIT } from '~/queries';
 import { IEvent } from '~/util/interfaces';
 import {
+  EXACT_HOURLY_MAX_MS,
   TimePeriod,
+  advanceTimeperiodStart,
+  timeperiodEnd,
   timeperiodToStr,
   timeperiodsCalendarMonthsOfPeriod,
   timeperiodsDaysOfPeriod,
+  timeperiodsExactDaysOfPeriod,
 } from '~/util/timeperiod';
 
 export { DESKTOP_QUERY_EVENT_LIMIT };
@@ -21,6 +23,9 @@ export interface WindowQueryResult {
   duration?: number;
   // Window-bucket activity before the AFK/category filters (see queries.ts).
   raw_duration?: number;
+  // Multidevice only, indexed by host (see canonicalMultideviceEvents).
+  host_cumulative_durations?: number[];
+  host_raw_durations?: number[];
 }
 
 export interface BrowserQueryResult {
@@ -81,7 +86,13 @@ export function periodsForFullDesktopQuery(
   const [count, res] = timeperiod.length;
   let periods: string[];
 
-  if (res.startsWith('day') && count === 1) {
+  if (res === 'milliseconds') {
+    // Exact interval: one request up to a day, clipped day chunks beyond
+    periods =
+      count <= EXACT_HOURLY_MAX_MS
+        ? [timeperiodToStr(timeperiod)]
+        : timeperiodsExactDaysOfPeriod(timeperiod).map(timeperiodToStr);
+  } else if (res.startsWith('day') && count === 1) {
     periods = [timeperiodToStr(timeperiod)];
   } else if (
     res.startsWith('day') ||
@@ -90,11 +101,14 @@ export function periodsForFullDesktopQuery(
   ) {
     periods = timeperiodsDaysOfPeriod(timeperiod).map(timeperiodToStr);
   } else if (res.startsWith('year') && count === 1) {
-    const start = moment(timeperiod.start);
-    const end = start.clone().add(1, 'year');
+    const end = timeperiodEnd(timeperiod);
     periods = [];
-    for (let d = start.clone(); d.isBefore(end); d.add(1, 'day')) {
-      periods.push(timeperiodToStr({ start: d.format(), length: [1, 'day'] }));
+    for (let i = 0; ; i++) {
+      const d = advanceTimeperiodStart(timeperiod.start, i, 'day', timeperiod.offset);
+      if (!d.isBefore(end)) break;
+      periods.push(
+        timeperiodToStr({ start: d.format(), length: [1, 'day'], offset: timeperiod.offset })
+      );
     }
   } else {
     periods = [timeperiodToStr(timeperiod)];
@@ -161,6 +175,14 @@ function concatEvents(chunks: Array<IEvent[] | undefined>): IEvent[] {
   return out;
 }
 
+// Element-wise sum of per-host duration lists from the period chunks.
+function sumDurationLists(lists: Array<number[] | undefined>): number[] | undefined {
+  const present = lists.filter(Boolean) as number[][];
+  if (present.length === 0) return undefined;
+  const hostCount = Math.max(...present.map(l => l.length));
+  return Array.from({ length: hostCount }, (_v, i) => sumDurations(present.map(l => l[i])));
+}
+
 function sumDurations(values: Array<number | undefined>): number {
   return values.reduce((acc: number, value) => acc + (value || 0), 0);
 }
@@ -191,6 +213,8 @@ export function mergeFullDesktopResults(results: FullDesktopQueryResult[]): Full
       active_events: concatEvents(windows.map(w => w.active_events)),
       duration: sumDurations(windows.map(w => w.duration)),
       raw_duration: sumDurations(windows.map(w => w.raw_duration)),
+      host_cumulative_durations: sumDurationLists(windows.map(w => w.host_cumulative_durations)),
+      host_raw_durations: sumDurationLists(windows.map(w => w.host_raw_durations)),
     },
     browser: {
       domains: mergeEventsByKeys(

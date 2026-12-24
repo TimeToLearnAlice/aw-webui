@@ -1,6 +1,6 @@
 // Tests can be added in the aw-webui/test folder
-// File names that end with .test.js will be run in the jsdom testEnvironment
-// File names that end with .test.node.js will be run in the node testEnvironment
+// File names that end with .test.ts will be run in the jsdom testEnvironment
+// File names that end with .test.node.ts will be run in the node testEnvironment
 
 module.exports = {
   // CPU-derived defaults overcommit memory in containers on high-core hosts.
@@ -11,21 +11,27 @@ module.exports = {
   projects: [
     {
       displayName: 'jsdom',
+      // Match pug-plain-loader: bare named slots must compile as empty attributes.
+      globals: { 'vue-jest': { pug: { doctype: 'html' } } },
       testEnvironment: 'jsdom',
       setupFilesAfterEnv: ['<rootDir>/test/jest-setup.js'],
+      globals: {
+        // Match pug-plain-loader: valueless Vue slot bindings must stay valueless.
+        'vue-jest': { pug: { doctype: 'html' } },
+      },
       transform: {
         '^.+\\.js$': 'babel-jest',
         '^.+\\.ts$': 'ts-jest',
         '^.+\\.vue$': '@vue/vue2-jest',
       },
       transformIgnorePatterns: ['/node_modules/(?!(vue-awesome)/)'],
-      testMatch: ['**/test/**/*.test.js?(x)'],
+      testMatch: ['**/test/**/*.test.{js,ts}?(x)'],
       moduleNameMapper: {
         '^~/(.+)$': '<rootDir>/src/$1',
         '^d3$': '<rootDir>/node_modules/d3/dist/d3.min.js',
       },
       moduleFileExtensions: ['js', 'ts', 'vue', 'json'],
-      modulePathIgnorePatterns: ['test/e2e/screenshot.test.js'], // Don't run this file in npm test
+      modulePathIgnorePatterns: ['test/e2e/screenshot.test.ts'], // Don't run this file in npm test
     },
     {
       displayName: 'node',
