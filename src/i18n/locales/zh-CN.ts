@@ -41,6 +41,14 @@ export default {
     reddit: 'Reddit',
     donate: '捐赠',
   },
+  apiToken: {
+    title: '需要 API 密钥',
+    help: '此 ActivityWatch 服务器需要 API 密钥。请输入服务器配置文件中 [auth] 部分的 api_key。',
+    label: 'API 密钥',
+    rejected: '服务器拒绝了此密钥，请检查后重试。',
+    storageNote: '密钥仅保存在当前浏览器标签页中。',
+    connect: '连接',
+  },
   common: {
     loading: '加载中...',
     save: '保存',
@@ -129,6 +137,10 @@ export default {
       groupGranularity: '合并短事件（秒）',
       groupGranularityHelp:
         '将连续的短事件合并为此时长的组。设为 0 可关闭分组。时间线的时长过滤器独立生效，并在分组前移除事件。',
+      timeFormat: '时间格式',
+      timeFormat24h: '24 小时制 (13:00)',
+      timeFormat12h: '12 小时制 (1:00 PM)',
+      timeFormatHelp: '时间线坐标轴和事件提示中时间的显示方式。',
     },
     releaseNotification: {
       title: '新版本通知',
@@ -143,6 +155,7 @@ export default {
       help1: '匹配此正则表达式的应用或窗口标题不会被计为离开键盘（AFK）。',
       help2:
         '参加会议或使用手柄玩游戏时，即使没有键鼠输入，也可以将时间计为活跃。留空表示关闭此设置。',
+      caseSensitive: '区分大小写：zoom 不匹配 Zoom。',
       example: '示例表达式：',
       invalid: '模式无效',
       tooBroad: '模式过宽',
@@ -456,6 +469,7 @@ export default {
     invalidForm: '表单输入无效：{errors}',
     errIdNotUnique: 'ID 不唯一',
     errMissingId: '缺少 ID',
+    errIdReserved: '"default" 是保留的 ID',
     errMissingName: '缺少名称',
   },
   activityView: {
@@ -529,6 +543,8 @@ export default {
     scrollHint: '滚动缩放，滑动/水平滚动平移，方向键导航',
     loading: '加载中...',
     categorizedRow: '已分类',
+    loadError: '无法加载此范围内的事件。',
+    retry: '重试',
   },
   stopwatch: {
     title: '秒表',
@@ -619,7 +635,7 @@ export default {
     },
     categoryTree: { showPercent: '显示百分比' },
     selectCategories: {
-      chooseTag: '选择标签...',
+      chooseTag: '选择分类...',
       customRegex: '自定义正则表达式',
       useExisting: '使用现有分类',
     },
@@ -687,6 +703,7 @@ export default {
       duration: '时长',
       key: '键',
       value: '值',
+      endBeforeStart: '结束时间早于开始时间。请更正时间后再保存。',
     },
     visualizations: { bundleIds: 'Bundle ID' },
     eventList: {
@@ -922,6 +939,8 @@ export default {
       rule: '规则',
       type: '类型',
       pattern: '模式',
+      addPattern: '添加模式',
+      removePattern: '删除模式 {number}',
       caseInsensitive: '忽略大小写',
       matchFields: '匹配字段',
       matchFieldsHelp: '留空则匹配所有字符串字段（默认）。',
@@ -932,6 +951,8 @@ export default {
       score: '得分',
       invalidScore:
         '请输入一个有限的数字，或选择“继承父分类得分”。 不要输入 1,125；如果是小数，请输入 1.125；如果是整数，请输入 1125。',
+      scoreHint:
+        '得分会在“{score}”可视化中汇总。要在“{activity}”页面显示它，请点击“{editView}”，再点击“{addVisualization}”，然后在新面板的设置菜单中选择“{score}”。点击“{save}”即可保留。',
       remove: '移除分类',
       noRule: '无规则',
       none: '无',
@@ -991,6 +1012,7 @@ export default {
       none: '无',
       groupByCategory: '按分类分组',
       groupByBucketType: '按存储桶类型分组',
+      showCategorizedRow: '显示“已分类”行',
       groupedEvents: '{count} 个事件 · {duration}',
       collapseGroups: '折叠分组',
       groupBreakdown: '活动明细',

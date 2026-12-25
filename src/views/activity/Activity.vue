@@ -307,12 +307,13 @@ div
   // day-split week/month views) report their progress; show it for all of
   // them, not only for All time. Kept outside the v-if/v-else-if chain
   // below so the period-usage chart stays mounted while loading.
-  b-progress.mb-2(
-    v-if="activityStore.progress && activityStore.progress.total > 1"
-    :value="activityStore.progress.done"
-    :max="activityStore.progress.total"
-    height="0.5rem"
-  )
+  .activity-progress-slot
+    b-progress(
+      v-if="activityStore.progress && activityStore.progress.total > 1"
+      :value="activityStore.progress.done"
+      :max="activityStore.progress.total"
+      height="0.25rem"
+    )
   div.mb-2.small.text-muted(v-if="periodLength === 'all'")
     span(:title="$t('activity.allTimeSlowHint')") 🐌 {{ $t('activity.allTimeSlowHint') }}
   // Neighbouring periods of a custom range aren't meaningful, and 31 of
@@ -425,7 +426,16 @@ div
   // row-gap kicks in only when items wrap to a second line, so the
   // single-row case stays compact without piling mb-2 on every child.
   row-gap: 0.5rem;
-  margin-bottom: 0.5rem;
+}
+
+// Reuse the toolbar's half-rem gap while the query is in flight.
+.activity-progress-slot {
+  height: 0.5rem;
+  padding-block: 0.125rem;
+
+  .progress {
+    background-color: rgba(128, 128, 128, 0.2);
+  }
 }
 
 .device-breakdown-toggle {
@@ -1175,6 +1185,7 @@ export default {
     this.navigationTimer = setInterval(this.updateNavigationClock, 60000);
     window.addEventListener('focus', this.updateNavigationClock);
     document.addEventListener('visibilitychange', this.updateNavigationClock);
+    document.addEventListener('focusin', this.updateNavigationClock);
   },
 
   mounted: async function () {
@@ -1195,6 +1206,7 @@ export default {
     if (this.navigationTimer !== null) clearInterval(this.navigationTimer);
     window.removeEventListener('focus', this.updateNavigationClock);
     document.removeEventListener('visibilitychange', this.updateNavigationClock);
+    document.removeEventListener('focusin', this.updateNavigationClock);
     this.priorityDisposed = true;
     // Cancels pending requests and resets store
     await this.activityStore.reset();
@@ -1757,6 +1769,8 @@ export default {
           this.viewsStore.isViewIdTaken(this.new_view.id),
         ],
         [this.$t('activity.errMissingId').toString(), this.new_view.id === ''],
+        // The view route treats "default" as an alias for the first view
+        [this.$t('activity.errIdReserved').toString(), this.new_view.id === 'default'],
         [this.$t('activity.errMissingName').toString(), this.new_view.name === ''],
       ];
       const errors = checks.filter(([, v]) => v).map(([k]) => k);
