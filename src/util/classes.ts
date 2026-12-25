@@ -113,13 +113,14 @@ export const defaultCategories: Category[] = [
     name: ['Work', 'Programming'],
     rule: {
       type: 'regex',
+      // Word boundaries, so that vimeo.com is not Vim (and, below, "law-abiding" not ActivityWatch).
       regex:
-        'GitHub|Stack Overflow|BitBucket|Gitlab|vim|Spyder|^kate$|Ghidra|Scite|iTerm|Visual Studio Code|^(Windows)?Terminal(\\.exe)?$|^kitty$|Alacritty|alacritty|WezTerm|wezterm|JetBrains|jetbrains|PyCharm|pycharm|IntelliJ|^idea(64)?\\.exe$|WebStorm|webstorm|DBeaver|dbeaver|^[Pp]ostman(\\.exe)?$',
+        'GitHub|Stack Overflow|BitBucket|Gitlab|vim(rc|diff|tutor)?\\b|Spyder|^kate$|Ghidra|Scite|iTerm|Visual Studio Code|^(Windows)?Terminal(\\.exe)?$|^kitty$|Alacritty|alacritty|WezTerm|wezterm|JetBrains|jetbrains|PyCharm|pycharm|IntelliJ|^idea(64)?\\.exe$|WebStorm|webstorm|DBeaver|dbeaver|^[Pp]ostman(\\.exe)?$',
     },
   },
   {
     name: ['Work', 'Programming', 'ActivityWatch'],
-    rule: { type: 'regex', regex: 'ActivityWatch|aw-', ignore_case: true },
+    rule: { type: 'regex', regex: 'ActivityWatch|\\baw-', ignore_case: true },
   },
   {
     name: ['Work', 'Image'],
@@ -191,7 +192,7 @@ const PRE_OFFICE_DESIGN_RULES = new Map<string, string>([
   ['Work', 'Google Docs|Google Sheets|libreoffice|ReText|TextEdit|^Pages$|Obsidian'],
   [
     'Work>Programming',
-    'GitHub|Stack Overflow|BitBucket|Gitlab|vim|Spyder|^kate$|Ghidra|Scite|iTerm|Visual Studio Code',
+    'GitHub|Stack Overflow|BitBucket|Gitlab|vim(rc|diff|tutor)?\\b|Spyder|^kate$|Ghidra|Scite|iTerm|Visual Studio Code',
   ],
   ['Work>Image', 'GIMP|Inkscape'],
   ['Media>Video', 'YouTube|Plex|VLC'],
@@ -202,6 +203,21 @@ const PRE_OFFICE_DESIGN_RULES = new Map<string, string>([
 ]);
 const preOfficeDesignDefaults = defaultCategories.map(cat => {
   const regex = PRE_OFFICE_DESIGN_RULES.get(cat.name.join('>'));
+  return regex === undefined ? cat : { ...cat, rule: { ...cat.rule, regex } };
+});
+
+// The defaults as shipped before `vim` and `aw-` got word boundaries. Used to
+// recognize untouched saved defaults, and to repair saved copies of these two
+// rules (see migrateLegacyDefaults).
+const PRE_WORD_BOUNDARY_RULES = new Map<string, string>([
+  [
+    'Work>Programming',
+    'GitHub|Stack Overflow|BitBucket|Gitlab|vim|Spyder|^kate$|Ghidra|Scite|iTerm|Visual Studio Code',
+  ],
+  ['Work>Programming>ActivityWatch', 'ActivityWatch|aw-'],
+]);
+const preWordBoundaryDefaults = preOfficeDesignDefaults.map(cat => {
+  const regex = PRE_WORD_BOUNDARY_RULES.get(cat.name.join('>'));
   return regex === undefined ? cat : { ...cat, rule: { ...cat.rule, regex } };
 });
 
@@ -219,7 +235,7 @@ const PRE_COMMON_APP_RULES = new Map<string, string>([
   ],
   ['Comms>Email', 'Gmail|Thunderbird|mutt|alpine'],
 ]);
-const preCommonAppCategories = preOfficeDesignDefaults.map(cat => {
+const preCommonAppCategories = preWordBoundaryDefaults.map(cat => {
   const regex = PRE_COMMON_APP_RULES.get(cat.name.join('>'));
   return regex === undefined ? cat : { ...cat, rule: { ...cat.rule, regex } };
 });
@@ -358,7 +374,7 @@ export function cleanCategory(cat: Category): Category {
 export function loadClasses(): Category[] {
   const settingsStore = useSettingsStore();
   const classes = settingsStore.classes;
-  return classes ? migrateLegacyDefaultColors(classes) : classes;
+  return classes ? migrateLegacyDefaults(classes) : classes;
 }
 
 /**
@@ -460,6 +476,36 @@ export function migrateLegacyDefaultColors(classes: Category[]): Category[] {
   });
 }
 
+// The programming rule as shipped before Kate became a whole-field match, and
+// before iTerm and Visual Studio Code were added.
+const OLDER_PROGRAMMING_RULES = [
+  'GitHub|Stack Overflow|BitBucket|Gitlab|vim|Spyder|kate|Ghidra|Scite|iTerm|Visual Studio Code',
+  'GitHub|Stack Overflow|BitBucket|Gitlab|vim|Spyder|kate|Ghidra|Scite',
+];
+// Stored regex -> the same regex with whole-word `vim` and `aw-`.
+const WORD_BOUNDARY_REPAIRS = new Map<string, string>(
+  [...PRE_WORD_BOUNDARY_RULES.values(), ...OLDER_PROGRAMMING_RULES].map(regex => [
+    regex,
+    regex.replace('|vim|', '|vim(rc|diff|tutor)?\\b|').replace('|aw-', '|\\baw-'),
+  ])
+);
+
+/**
+ * Bring stored copies of old install defaults up to date when they are loaded:
+ * the colors (see migrateLegacyDefaultColors), and the `vim` and `aw-` rules,
+ * which also matched inside other words (vimeo.com, "law-abiding").
+ *
+ * Saving any category stores all of them, so most people with categories of
+ * their own have these two rules stored without ever having touched them. Only
+ * an exact copy is replaced; a rule the user edited is kept as it is.
+ */
+export function migrateLegacyDefaults(classes: Category[]): Category[] {
+  return migrateLegacyDefaultColors(classes).map(c => {
+    const regex = c.rule?.type === 'regex' && WORD_BOUNDARY_REPAIRS.get(c.rule.regex);
+    return regex ? { ...c, rule: { ...c.rule, regex } } : c;
+  });
+}
+
 /**
  * True when `stored` is the same taxonomy as `reference`, allowing a missing
  * color (install default, or a later palette on the preset) but not a color
@@ -509,7 +555,7 @@ function matchesInstallDefault(
 
 // Retain the install-default signature from before the Kate whole-field fix.
 // This is only a detection reference; persisted rules are never rewritten.
-const preKateFixDefaults: Category[] = preOfficeDesignDefaults.map(c =>
+const preKateFixDefaults: Category[] = preWordBoundaryDefaults.map(c =>
   categoryNameKey(c) === 'Work>Programming'
     ? {
         ...c,
@@ -528,6 +574,7 @@ export function classesLookUnconfigured(classes: Category[] | undefined | null):
   if (classes.length === 0) return false;
   if (matchesInstallDefault(classes, defaultCategories, true)) return true;
   if (matchesInstallDefault(classes, preOfficeDesignDefaults, true)) return true;
+  if (matchesInstallDefault(classes, preWordBoundaryDefaults, true)) return true;
   if (matchesInstallDefault(classes, preCommonAppCategories, true)) return true;
   if (matchesInstallDefault(classes, preKateFixDefaults, true)) return true;
   return getPresetCategorySets().some(p => matchesInstallDefault(classes, p.categories));
@@ -565,7 +612,7 @@ export function loadCategories(): { sets: CategorySet[]; activeIds: string[] } {
     !classesLookUnconfigured(settingsStore.classes);
 
   if (storedOwnSets) {
-    sets = storedSets.map(s => ({ ...s, categories: migrateLegacyDefaultColors(s.categories) }));
+    sets = storedSets.map(s => ({ ...s, categories: migrateLegacyDefaults(s.categories) }));
     activeIds =
       storedActiveIds && storedActiveIds.length > 0 ? [...storedActiveIds] : [storedSets[0].id];
   } else if (presets.length > 0 && !storedCustomClasses) {
@@ -584,7 +631,7 @@ export function loadCategories(): { sets: CategorySet[]; activeIds: string[] } {
   } else {
     // Migration path: no sets defined yet — wrap the existing flat classes into a "default" set
     const legacyClasses = settingsStore.classes || defaultCategories;
-    sets = [{ id: DEFAULT_SET_ID, categories: migrateLegacyDefaultColors(legacyClasses) }];
+    sets = [{ id: DEFAULT_SET_ID, categories: migrateLegacyDefaults(legacyClasses) }];
     activeIds = [DEFAULT_SET_ID];
   }
 
