@@ -1038,6 +1038,7 @@ export default {
       none: 'tidak ada',
       groupByCategory: 'Kelompokkan menurut kategori',
       groupByBucketType: 'Kelompokkan menurut tipe bucket',
+      showCategorizedRow: 'Tampilkan baris "Terkategori"',
       groupedEvents: '{count} event · {duration}',
       collapseGroups: 'Ciutkan kelompok',
       groupBreakdown: 'Rincian aktivitas',
