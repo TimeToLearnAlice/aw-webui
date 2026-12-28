@@ -583,6 +583,9 @@ export default {
     score: '分數',
     topStopwatches: '主要碼錶事件',
     topBucketData: '資料桶主要項目',
+    inputCounts: '按鍵與點擊次數',
+    keyPresses: '按鍵次數',
+    mouseClicks: '滑鼠點擊次數',
   },
   timeline: {
     categorizedRow: '已分類',

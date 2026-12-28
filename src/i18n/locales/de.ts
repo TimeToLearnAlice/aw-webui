@@ -598,6 +598,9 @@ export default {
     score: 'Score',
     topStopwatches: 'Top-Stoppuhr-Ereignisse',
     topBucketData: 'Top-Bucket-Daten',
+    inputCounts: 'Tastenanschläge und Klicks',
+    keyPresses: 'Tastenanschläge',
+    mouseClicks: 'Mausklicks',
   },
   timeline: {
     title: 'Zeitleiste',

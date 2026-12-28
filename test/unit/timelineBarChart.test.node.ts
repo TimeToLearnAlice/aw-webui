@@ -45,6 +45,19 @@ describe('TimelineBarChart options', () => {
       expect(chartOptions(days).scales.y.ticks.stepSize).toBeUndefined();
     }
   });
+
+  test('shows counts as numbers, not as hours', () => {
+    const { scales, plugins } = computed.chartOptions.call({
+      timeperiod_length: [1, 'day'],
+      counts: true,
+    });
+    expect(scales.y.suggestedMax).toBeUndefined();
+    expect(scales.y.ticks).toEqual({ precision: 0 });
+    const label = plugins.tooltip.callbacks.label;
+    expect(label({ parsed: { y: 1234 }, dataset: { label: 'Key presses' } })).toBe(
+      'Key presses: 1,234'
+    );
+  });
 });
 
 describe('TimelineBarChart hourly labels', () => {

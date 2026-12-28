@@ -570,6 +570,9 @@ export default {
     score: 'স্কোর',
     topStopwatches: 'শীর্ষ স্টপওয়াচ ইভেন্ট',
     topBucketData: 'শীর্ষ বাকেট ডেটা',
+    inputCounts: 'কী চাপ ও ক্লিক',
+    keyPresses: 'কী চাপ',
+    mouseClicks: 'মাউস ক্লিক',
   },
   timeline: {
     title: 'টাইমলাইন',

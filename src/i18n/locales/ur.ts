@@ -574,6 +574,9 @@ export default {
     score: 'اسکور',
     topStopwatches: 'سرفہرست اسٹاپ واچ ایونٹس',
     topBucketData: 'سرفہرست بکٹ ڈیٹا',
+    inputCounts: 'کلیدی دباؤ اور کلکس',
+    keyPresses: 'کلیدی دباؤ',
+    mouseClicks: 'ماؤس کلکس',
   },
   timeline: {
     title: 'ٹائم لائن',

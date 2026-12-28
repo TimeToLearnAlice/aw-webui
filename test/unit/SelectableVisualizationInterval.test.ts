@@ -2,6 +2,7 @@ import { shallowMount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import SelectableVisualization from '~/components/SelectableVisualization.vue';
 import { useActivityStore } from '~/stores/activity';
+import { useBucketsStore } from '~/stores/buckets';
 
 beforeEach(() => setActivePinia(createPinia()));
 
@@ -21,6 +22,43 @@ describe('day-only clock mounting', () => {
       stubs: ['aw-sunburst-clock', 'b-alert', 'icon'],
     });
     expect(wrapper.find('aw-sunburst-clock-stub').exists()).toBe(expected);
+    wrapper.destroy();
+  });
+});
+
+describe('key presses and clicks', () => {
+  const mountCounts = (query_hosts: string[]) => {
+    useBucketsStore().$patch({
+      buckets: [
+        { id: 'aw-watcher-input_pc', type: 'os.hid.input', hostname: 'pc' },
+        { id: 'aw-watcher-input_laptop', type: 'os.hid.input', hostname: 'laptop' },
+        { id: 'aw-watcher-afk_phone', type: 'afkstatus', hostname: 'phone' },
+      ],
+    } as any);
+    useActivityStore().$patch({ query_hosts, buckets: { loaded: true } } as any);
+    return shallowMount(SelectableVisualization, {
+      propsData: { type: 'input_counts', editable: false },
+      stubs: ['aw-input-counts', 'b-alert', 'icon'],
+    });
+  };
+
+  test.each([
+    [['pc'], ['aw-watcher-input_pc']],
+    [
+      ['pc', 'laptop'],
+      ['aw-watcher-input_pc', 'aw-watcher-input_laptop'],
+    ],
+  ])('for %p it counts %p', (hosts, bucketIds) => {
+    const wrapper: any = mountCounts(hosts);
+    expect(wrapper.vm.inputBucketIds).toEqual(bucketIds);
+    expect(wrapper.find('aw-input-counts-stub').exists()).toBe(true);
+    wrapper.destroy();
+  });
+
+  test('says that the watcher is missing on a device without it', () => {
+    const wrapper: any = mountCounts(['phone']);
+    expect(wrapper.vm.has_prerequisites).toBe(false);
+    expect(wrapper.find('aw-input-counts-stub').exists()).toBe(false);
     wrapper.destroy();
   });
 });

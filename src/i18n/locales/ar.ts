@@ -566,6 +566,9 @@ export default {
     score: 'النتيجة',
     topStopwatches: 'أكثر أحداث ساعة الإيقاف',
     topBucketData: 'أكثر بيانات bucket',
+    inputCounts: 'ضغطات المفاتيح والنقرات',
+    keyPresses: 'ضغطات المفاتيح',
+    mouseClicks: 'نقرات الفأرة',
   },
   timeline: {
     title: 'المخطط الزمني',

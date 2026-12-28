@@ -80,6 +80,11 @@ export default {
       type: Boolean,
       default: false,
     },
+    // The data are plain numbers, not hours
+    counts: {
+      type: Boolean,
+      default: false,
+    },
     height: {
       type: Number,
       default: 330,
@@ -189,8 +194,11 @@ export default {
             mode: 'point',
             intersect: false,
             callbacks: {
-              label: function (context) {
+              label: context => {
                 const value = context.parsed.y;
+                if (this.counts) {
+                  return `${context.dataset.label}: ${value.toLocaleString(i18n.locale)}`;
+                }
                 let hours = Math.floor(value);
                 let minutes = Math.round((value - hours) * 60);
                 if (minutes == 60) {
@@ -216,11 +224,13 @@ export default {
           y: {
             stacked: true,
             min: 0,
-            suggestedMax: singleDay ? 1 : undefined,
-            ticks: {
-              callback: hourToTick,
-              stepSize: singleDay ? 0.25 : undefined,
-            },
+            suggestedMax: singleDay && !this.counts ? 1 : undefined,
+            ticks: this.counts
+              ? { precision: 0 }
+              : {
+                  callback: hourToTick,
+                  stepSize: singleDay ? 0.25 : undefined,
+                },
           },
         },
       };

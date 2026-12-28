@@ -577,6 +577,9 @@ export default {
     score: 'Alama',
     topStopwatches: 'Matukio ya Saa ya Kuhesabu ya Juu',
     topBucketData: 'Data ya Bucket ya Juu',
+    inputCounts: 'Mibofyo ya Vitufe na Kipanya',
+    keyPresses: 'Mibofyo ya vitufe',
+    mouseClicks: 'Mibofyo ya kipanya',
   },
   timeline: {
     title: 'Mstari wa Wakati',

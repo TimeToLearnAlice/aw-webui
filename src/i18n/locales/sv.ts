@@ -577,6 +577,9 @@ export default {
     score: 'Poäng',
     topStopwatches: 'Vanligaste stoppurshändelserna',
     topBucketData: 'Vanligaste bucket-data',
+    inputCounts: 'Tangenttryckningar och klick',
+    keyPresses: 'Tangenttryckningar',
+    mouseClicks: 'Musklick',
   },
   timeline: {
     title: 'Tidslinje',

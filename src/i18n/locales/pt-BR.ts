@@ -583,6 +583,9 @@ export default {
     score: 'Pontuação',
     topStopwatches: 'Principais eventos do cronômetro',
     topBucketData: 'Principais dados do bucket',
+    inputCounts: 'Teclas pressionadas e cliques',
+    keyPresses: 'Teclas pressionadas',
+    mouseClicks: 'Cliques do mouse',
   },
   timeline: {
     title: 'Linha do tempo',

@@ -574,6 +574,9 @@ export default {
     score: 'Skor',
     topStopwatches: 'Event Stopwatch Teratas',
     topBucketData: 'Data Bucket Teratas',
+    inputCounts: 'Penekanan Tombol dan Klik',
+    keyPresses: 'Penekanan tombol',
+    mouseClicks: 'Klik mouse',
   },
   timeline: {
     title: 'Garis Waktu',

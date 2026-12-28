@@ -569,6 +569,9 @@ export default {
     score: 'Оцінка',
     topStopwatches: 'Топ подій секундоміра',
     topBucketData: 'Топ даних bucket',
+    inputCounts: 'Натискання клавіш і кліки',
+    keyPresses: 'Натискання клавіш',
+    mouseClicks: 'Кліки мишею',
   },
   timeline: {
     title: 'Хронологія',

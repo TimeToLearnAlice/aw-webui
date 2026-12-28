@@ -587,6 +587,9 @@ export default {
     score: 'Score',
     topStopwatches: 'Événements de chronomètre principaux',
     topBucketData: 'Données de bucket principales',
+    inputCounts: 'Frappes et clics',
+    keyPresses: 'Frappes au clavier',
+    mouseClicks: 'Clics de souris',
   },
   timeline: {
     title: 'Chronologie',

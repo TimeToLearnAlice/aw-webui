@@ -628,6 +628,9 @@ export default {
     score: 'Score',
     topStopwatches: 'Top Stopwatch Events',
     topBucketData: 'Top Bucket Data',
+    inputCounts: 'Key Presses and Clicks',
+    keyPresses: 'Key presses',
+    mouseClicks: 'Mouse clicks',
   },
   timeline: {
     title: 'Timeline',

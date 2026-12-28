@@ -577,6 +577,9 @@ export default {
     score: 'スコア',
     topStopwatches: '上位ストップウォッチイベント',
     topBucketData: '上位バケットデータ',
+    inputCounts: 'キー入力とクリック',
+    keyPresses: 'キー入力',
+    mouseClicks: 'マウスクリック',
   },
   timeline: {
     title: 'タイムライン',

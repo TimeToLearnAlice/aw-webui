@@ -595,6 +595,9 @@ export default {
     score: '得分',
     topStopwatches: '常用秒表事件',
     topBucketData: '常用存储桶数据',
+    inputCounts: '按键和点击次数',
+    keyPresses: '按键次数',
+    mouseClicks: '鼠标点击次数',
   },
   timeline: {
     title: '时间线',

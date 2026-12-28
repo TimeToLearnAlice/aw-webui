@@ -121,6 +121,8 @@ div(v-if="editable || !activityStore.buckets.loaded || has_prerequisites || !set
         :disabled="disabled",
         @update-props="onWatcherPropsChange"
       )
+    div(v-if="type == 'input_counts' && inputBucketIds.length > 0")
+      aw-input-counts(:bucketIds="inputBucketIds")
 </template>
 
 <style lang="scss">
@@ -157,6 +159,7 @@ import { isBrowserAllowlistMiss } from '~/util/browserAllowlist';
 import { isExactTimeperiod, timeperiodEnd } from '~/util/timeperiod';
 import { categoryPathLabel } from '~/util/categoryLabels';
 import { pathBasename } from '~/util/paths';
+import { INPUT_BUCKET_TYPE } from '~/util/inputCounts';
 
 import moment from 'moment';
 
@@ -203,6 +206,7 @@ export default {
         'score',
         'top_stopwatches',
         'top_bucket_data',
+        'input_counts',
       ],
       top_editor_files_namefunc: e => pathBasename(e.data.file || ''),
       top_editor_files_hoverfunc: e => {
@@ -317,7 +321,17 @@ export default {
           title: this.$t('visualizations.topBucketData'),
           available: true,
         },
+        input_counts: {
+          title: this.$t('visualizations.inputCounts'),
+          available: this.inputBucketIds.length > 0,
+        },
       };
+    },
+    inputBucketIds(): string[] {
+      const { bucketsByType } = useBucketsStore();
+      return _.uniq(
+        this.activityStore.query_hosts.flatMap(host => bucketsByType(host, INPUT_BUCKET_TYPE))
+      );
     },
     // A view saved by another version, or imported, can hold a type this one doesn't have.
     is_known_type() {

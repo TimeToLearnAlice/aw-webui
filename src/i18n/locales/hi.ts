@@ -572,6 +572,9 @@ export default {
     score: 'स्कोर',
     topStopwatches: 'शीर्ष स्टॉपवॉच इवेंट',
     topBucketData: 'शीर्ष Bucket डेटा',
+    inputCounts: 'कुंजी दबाव और क्लिक',
+    keyPresses: 'कुंजी दबाव',
+    mouseClicks: 'माउस क्लिक',
   },
   timeline: {
     title: 'टाइमलाइन',
