@@ -1039,6 +1039,11 @@ export default {
       bucketTools: 'Den här sektionen är fortfarande under utveckling',
       timelineExperiment: 'Inte redo för produktion, fortfarande experimentellt',
     },
+    hiddenTimezone: {
+      title: 'Din webbläsare döljer din tidszon för ActivityWatch.',
+      effect: 'Därför visas alla tider här i UTC, och dagarna börjar och slutar vid fel timme.',
+      fix: 'För att se din egen tid, öppna {page}, sätt {setting} till {host} och ladda om sidan. Andra webbplatser ser fortfarande inte din tidszon.',
+    },
     notices: {
       title: 'Meddelanden',
       bell: 'Meddelanden',

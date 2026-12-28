@@ -1039,6 +1039,11 @@ export default {
       bucketTools: '此區塊仍在開發中',
       timelineExperiment: '尚未準備好用於正式版本，仍在實驗中',
     },
+    hiddenTimezone: {
+      title: '您的瀏覽器對 ActivityWatch 隱藏了您的時區。',
+      effect: '因此這裡的所有時間都是 UTC 時間，每天開始和結束的時刻也不對。',
+      fix: '若要顯示您自己的時間，請開啟 {page}，將 {setting} 的值設為 {host}，然後重新載入此頁面。其他網站仍然看不到您的時區。',
+    },
     notices: {
       title: '通知',
       bell: '通知',

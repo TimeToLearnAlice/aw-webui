@@ -1045,6 +1045,12 @@ export default {
       bucketTools: 'Cette section est encore en cours de développement',
       timelineExperiment: 'Pas prêt pour la production, encore en phase d’expérimentation',
     },
+    hiddenTimezone: {
+      title: 'Votre navigateur cache votre fuseau horaire à ActivityWatch.',
+      effect:
+        'Toutes les heures sont donc affichées ici en UTC, et les jours commencent et finissent à la mauvaise heure.',
+      fix: 'Pour voir votre propre heure, ouvrez {page}, donnez à {setting} la valeur {host} et rechargez cette page. Les autres sites ne verront toujours pas votre fuseau horaire.',
+    },
     notices: {
       title: 'Notifications',
       bell: 'Notifications',

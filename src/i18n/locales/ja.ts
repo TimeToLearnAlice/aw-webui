@@ -1031,6 +1031,12 @@ export default {
       bucketTools: 'このセクションはまだ開発中です',
       timelineExperiment: '本番利用の準備はできておらず、実験中です',
     },
+    hiddenTimezone: {
+      title: 'ブラウザーがタイムゾーンを ActivityWatch に隠しています。',
+      effect:
+        'そのため、ここの時刻はすべて UTC で表示され、1 日の始まりと終わりの時刻もずれています。',
+      fix: '自分の時刻で表示するには、{page} を開き、{setting} の値を {host} にして、このページを再読み込みしてください。ほかのウェブサイトには引き続きタイムゾーンは見えません。',
+    },
     notices: {
       title: 'お知らせ',
       bell: 'お知らせ',

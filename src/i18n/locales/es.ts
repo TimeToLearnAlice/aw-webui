@@ -1036,6 +1036,12 @@ export default {
       bucketTools: 'Esta sección aún está en desarrollo',
       timelineExperiment: 'No está listo para producción, todavía en fase experimental',
     },
+    hiddenTimezone: {
+      title: 'Tu navegador oculta tu zona horaria a ActivityWatch.',
+      effect:
+        'Por eso todas las horas se muestran aquí en UTC, y los días empiezan y terminan a una hora equivocada.',
+      fix: 'Para ver tu propia hora, abre {page}, pon {setting} en {host} y recarga esta página. Los demás sitios web seguirán sin ver tu zona horaria.',
+    },
     notices: {
       title: 'Avisos',
       bell: 'Avisos',

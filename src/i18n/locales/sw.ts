@@ -1031,6 +1031,12 @@ export default {
       bucketTools: 'Sehemu hii bado ipo chini ya maendeleo',
       timelineExperiment: 'Haiko tayari kwa uzalishaji, bado inafanywa majaribio',
     },
+    hiddenTimezone: {
+      title: 'Kivinjari chako kinaficha saa za eneo lako kwa ActivityWatch.',
+      effect:
+        'Kwa hiyo nyakati zote hapa ni za UTC, na siku zinaanza na kuisha kwa saa isiyo sahihi.',
+      fix: 'Ili kuona saa zako mwenyewe, fungua {page}, weka {setting} kuwa {host}, kisha pakia upya ukurasa huu. Tovuti nyingine bado hazitaona saa za eneo lako.',
+    },
     notices: {
       title: 'Arifa',
       bell: 'Arifa',

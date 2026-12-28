@@ -1084,6 +1084,11 @@ export default {
       bucketTools: 'This section is still under development',
       timelineExperiment: 'Not ready for production, still experimenting',
     },
+    hiddenTimezone: {
+      title: 'Your browser hides your time zone from ActivityWatch.',
+      effect: 'So all times here are in UTC, and days begin and end at the wrong hour.',
+      fix: "To see your own time, open {page}, set {setting} to {host} and reload this page. Other websites still won't see your time zone.",
+    },
     notices: {
       title: 'Notices',
       bell: 'Notices',
