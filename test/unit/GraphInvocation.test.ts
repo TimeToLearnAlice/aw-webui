@@ -15,7 +15,7 @@ const mockCategoryStore = {
 };
 
 const mockBucketsStore = {
-  desktopCategoryBucketIds: jest.fn((host: string) => ({
+  desktopQueryParams: jest.fn((host: string) => ({
     bid_window: `aw-watcher-window_${host}`,
     bid_afk: `aw-watcher-afk_${host}`,
   })),
@@ -60,7 +60,7 @@ describe('Graph Generate invocation ownership', () => {
     mockCategoryStore.load.mockResolvedValue(undefined);
     mockCategoryStore.classes_for_query = [];
     mockCategoryStore.get_category_color.mockReturnValue('#336699');
-    mockBucketsStore.desktopCategoryBucketIds.mockImplementation((host: string) => ({
+    mockBucketsStore.desktopQueryParams.mockImplementation((host: string) => ({
       bid_window: `aw-watcher-window_${host}`,
       bid_afk: `aw-watcher-afk_${host}`,
     }));

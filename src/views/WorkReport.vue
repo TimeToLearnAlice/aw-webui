@@ -86,7 +86,6 @@ div
 
 <script lang="ts">
 import moment from 'moment';
-import { serializeCategories } from '~/queries';
 import { getClient } from '~/util/awclient';
 import { useCategoryStore } from '~/stores/categories';
 import { useSettingsStore } from '~/stores/settings';
@@ -288,10 +287,11 @@ export default {
         }
         const categoriesFilter = expanded;
 
-        const categories = this.categoryStore.classes_for_query;
-        const categoriesStr = serializeCategories(categories);
-
-        const query = buildWorkReportQuery(hostsToQuery, categoriesStr, categoriesFilter);
+        const query = buildWorkReportQuery(hostsToQuery, {
+          categories: this.categoryStore.classes_for_query,
+          filter_categories: categoriesFilter,
+          always_active_pattern: this.settingsStore.always_active_pattern,
+        });
         const parameters: CalculationParameters = {
           categories: [...this.selectedCategories],
           breakTime: this.breakTime,

@@ -32,6 +32,9 @@ const buckets = [
   },
 ];
 
+// Every category, no rules
+const everything = { categories: [], filter_categories: [] };
+
 describe('workReport host helpers', () => {
   test('getWorkReportHostOptions disables hosts without AFK buckets', () => {
     expect(getWorkReportHostOptions(buckets as any)).toEqual([
@@ -55,11 +58,10 @@ describe('workReport host helpers', () => {
     // of arguments" and broke the whole report.
     const query = buildWorkReportQuery(
       [{ host: 'laptop', window: 'aw-watcher-window_laptop', afk: 'aw-watcher-afk_laptop' }],
-      '[]',
-      []
+      everything
     );
-    expect(query).toContain('events_0 = flood(query_bucket("aw-watcher-window_laptop"));');
-    expect(query).toContain('not_afk_0 = flood(query_bucket("aw-watcher-afk_laptop"));');
+    expect(query).toContain('events = flood(query_bucket("aw-watcher-window_laptop"));');
+    expect(query).toContain('not_afk = flood(query_bucket("aw-watcher-afk_laptop"));');
     // Must NOT contain flood() with two arguments
     expect(query).not.toMatch(/flood\([^)]+,[^)]+\)/);
   });
@@ -70,10 +72,10 @@ describe('workReport host helpers', () => {
         { host: 'laptop', window: 'aw-watcher-window_laptop', afk: 'aw-watcher-afk_laptop' },
         { host: 'desktop', window: 'aw-watcher-window_desktop', afk: 'aw-watcher-afk_desktop' },
       ],
-      '[]',
-      [['Work']]
+      { categories: [], filter_categories: [['Work']] }
     );
-    expect(query).toMatchSnapshot();
+    // Without trailing spaces, which the pre-commit hook would strip from the snapshot
+    expect(query.replace(/ +$/gm, '')).toMatchSnapshot();
   });
 
   test('getSupportedWorkReportHosts preserves selected host order', () => {
@@ -156,12 +158,12 @@ describe('workReport host helpers', () => {
       },
     ]);
 
-    const query = buildWorkReportQuery(hostBuckets, '[]', []);
+    const query = buildWorkReportQuery(hostBuckets, everything);
     expect(query).toContain(
-      'events_0 = flood(query_bucket("aw-watcher-window_home-desktop-synced-from-home-desktop"));'
+      'events = flood(query_bucket("aw-watcher-window_home-desktop-synced-from-home-desktop"));'
     );
     expect(query).toContain(
-      'not_afk_0 = flood(query_bucket("aw-watcher-afk_home-desktop-synced-from-home-desktop"));'
+      'not_afk = flood(query_bucket("aw-watcher-afk_home-desktop-synced-from-home-desktop"));'
     );
   });
 });
@@ -176,13 +178,12 @@ describe('addresses of web pages in the work report', () => {
     setSupportsMergeSubwatcherFields(true);
     const query = buildWorkReportQuery(
       hosts(browser('aw-watcher-web-firefox_laptop', 'laptop'), browser('other', 'desktop')),
-      '[]',
-      []
+      everything
     );
     expect(query).toContain('query_bucket("aw-watcher-web-firefox_laptop")');
     expect(query).not.toContain('query_bucket("other")');
     const merge = query.indexOf('merge_subwatcher_fields(');
-    expect(merge).toBeGreaterThan(query.indexOf('filter_period_intersect(events_0, not_afk_0)'));
+    expect(merge).toBeGreaterThan(query.indexOf('filter_period_intersect(events, not_afk)'));
     expect(merge).toBeLessThan(query.indexOf('categorize('));
   });
 
@@ -204,11 +205,34 @@ describe('addresses of web pages in the work report', () => {
     expect(browsers('desktop')).toEqual([['aw-watcher-web-chrome']]);
   });
 
-  test('leave the query alone on a server that cannot merge them', () => {
+  test('are not merged on a server that cannot do it', () => {
     const withBrowser = hosts(browser('aw-watcher-web-firefox_laptop', 'laptop'));
-    expect(buildWorkReportQuery(withBrowser, '[]', [])).toBe(
-      buildWorkReportQuery(hosts(), '[]', [])
+    expect(buildWorkReportQuery(withBrowser, everything)).not.toContain('merge_subwatcher_fields(');
+  });
+});
+
+describe('time without input in the work report', () => {
+  const host = (name: string) => ({
+    host: name,
+    window: `aw-watcher-window_${name}`,
+    afk: `aw-watcher-afk_${name}`,
+    browsers: [`aw-watcher-web-firefox_${name}`],
+  });
+
+  test('counts sound in a browser tab for one device, as Activity does', () => {
+    expect(buildWorkReportQuery([host('laptop')], everything)).toContain('"audible", [true]');
+    // With several, a video on one would replace the work done on another
+    expect(buildWorkReportQuery([host('laptop'), host('desktop')], everything)).not.toContain(
+      'audible'
     );
+  });
+
+  test('counts apps that are always active, on every device', () => {
+    const query = buildWorkReportQuery([host('laptop'), host('desktop')], {
+      ...everything,
+      always_active_pattern: 'Zoom',
+    });
+    expect(query.match(/filter_keyvals_regex\(events, "app", "Zoom"\)/g)).toHaveLength(2);
   });
 });
 

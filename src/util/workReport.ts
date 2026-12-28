@@ -1,4 +1,4 @@
-import { browserUrlsQuery } from '~/queries';
+import { canonicalEvents, DesktopQueryParams } from '~/queries';
 import { IBucket } from '~/util/interfaces';
 
 export interface WorkReportHostOption {
@@ -95,47 +95,33 @@ export function getSupportedWorkReportHosts(selectedHosts: string[], buckets: IB
   return getWorkReportHostBuckets(selectedHosts, buckets).map(h => h.host);
 }
 
-// Builds the aw-query string for the Work Time Report. Extracted from the
-// component so the generated query can be snapshot-tested — that's how we
-// catch arg-count regressions like flood(events, breakTime) which aw-query
-// rejects with "Tried to call function flood with invalid amount of arguments".
+// Builds the query of Work Report and Billable Hours: the time in `filter_categories` (all
+// of it when empty) on the given hosts. Where hosts overlap, the first one wins.
 export function buildWorkReportQuery(
   hosts: WorkReportHostBuckets[],
-  categoriesStr: string,
-  categoriesFilter: any[]
+  params: Pick<DesktopQueryParams, 'categories' | 'filter_categories' | 'always_active_pattern'>
 ): string {
-  let query = '';
-  for (let hi = 0; hi < hosts.length; hi++) {
-    const bucketIds = hosts[hi];
-    query += `
-            events_${hi} = flood(query_bucket(${JSON.stringify(bucketIds.window)}));
-            not_afk_${hi} = flood(query_bucket(${JSON.stringify(bucketIds.afk)}));
-            not_afk_${hi} = filter_keyvals(not_afk_${hi}, "status", ["not-afk"]);
-            events_${hi} = filter_period_intersect(events_${hi}, not_afk_${hi});${browserUrlsQuery(
-      `events_${hi}`,
-      bucketIds.browsers
-    )}
-            events_${hi} = categorize(events_${hi}, ${categoriesStr});
-            events_${hi} = filter_keyvals(events_${hi}, "$category", ${JSON.stringify(
-      categoriesFilter
-    )});
-          `;
-  }
-  query += '\nevents = [];';
-  for (let hi = 0; hi < hosts.length; hi++) {
-    query += `\nevents = union_no_overlap(events, events_${hi});`;
-  }
-  query += `
-          duration = sum_durations(events);
-          RETURN = {"events": events, "duration": duration};
-        `;
-  // Strip per-line trailing whitespace so the snapshot test stays stable
-  // under the trailing-whitespace pre-commit hook. aw-query is whitespace-
-  // tolerant so this has no runtime effect.
-  return query
-    .split('\n')
-    .map(line => line.replace(/\s+$/, ''))
-    .join('\n');
+  const perHost = hosts.map((host, i) =>
+    canonicalEvents({
+      ...params,
+      bid_window: host.window,
+      bid_afk: host.afk,
+      bid_browsers: host.browsers || [],
+      filter_afk: true,
+      // As in Activity, only for a single device: a video on one would otherwise take the
+      // place of the work done on another at the same time.
+      include_audible: hosts.length === 1,
+      return_variable_suffix: String(i),
+    })
+  );
+  const union = hosts.map((_host, i) => `events = union_no_overlap(events, events_${i});`);
+  return [
+    ...perHost,
+    'events = [];',
+    ...union,
+    'duration = sum_durations(events);',
+    'RETURN = {"events": events, "duration": duration};',
+  ].join('\n');
 }
 
 export interface WorkSessionSummary {

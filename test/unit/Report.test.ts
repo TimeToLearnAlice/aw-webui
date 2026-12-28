@@ -53,7 +53,7 @@ beforeEach(() => {
   query.mockReset().mockResolvedValue([[event()]]);
   (getClient as jest.Mock).mockReturnValue({ query });
   jest.spyOn(useBucketsStore(), 'ensureLoaded').mockResolvedValue(undefined);
-  jest.spyOn(useBucketsStore(), 'desktopCategoryBucketIds').mockReturnValue({
+  jest.spyOn(useBucketsStore(), 'desktopQueryParams').mockReturnValue({
     bid_window: 'window-requested',
     bid_afk: 'afk-requested',
     bid_browsers: [],

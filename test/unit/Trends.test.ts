@@ -468,7 +468,7 @@ describe('Trends refresh ownership', () => {
     const vm = {
       host: 'b',
       bucketsStore: {
-        desktopCategoryBucketIds: host => ({
+        desktopQueryParams: host => ({
           bid_window: `window_${host}`,
           bid_afk: `afk_${host}`,
         }),
@@ -533,7 +533,7 @@ describe('Trends category selection', () => {
   test('both daily and comparison queries receive the selected category filter', () => {
     const vm = {
       bucketsStore: {
-        desktopCategoryBucketIds: () => ({ bid_window: 'window_a', bid_afk: 'afk_a' }),
+        desktopQueryParams: () => ({ bid_window: 'window_a', bid_afk: 'afk_a' }),
       },
       categoryStore: { classes_for_query: [[], []] },
       settingsStore: { always_active_pattern: '' },

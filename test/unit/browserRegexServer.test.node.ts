@@ -1,16 +1,14 @@
-import {
-  browserSearchQuery,
-  canonicalEvents,
-  fullDesktopQuery,
-  serializeCategories,
-} from '~/queries';
+import { createPinia, setActivePinia } from 'pinia';
+import { browserSearchQuery, canonicalEvents, fullDesktopQuery } from '~/queries';
+import { useBucketsStore } from '~/stores/buckets';
+import { useSettingsStore } from '~/stores/settings';
 import {
   MERGE_SUBWATCHER_FIELDS_PROBE_QUERY,
   setSupportsMergeSubwatcherFields,
   supportsMergeSubwatcherFields,
 } from '~/util/serverCapabilities';
 import { categoryTimelineQuery } from '~/util/timelineCategories';
-import { buildWorkReportQuery } from '~/util/workReport';
+import { buildWorkReportQuery, getWorkReportHostBuckets } from '~/util/workReport';
 
 // CI runs this against both supported servers; local unit runs need no server.
 const server = process.env.AW_QUERY_TEST_SERVER_URL;
@@ -284,11 +282,97 @@ describeWithServer('browser regex matching through the server', () => {
       const report = await run(
         buildWorkReportQuery(
           [{ host, window: ids.window, afk: ids.afk, browsers: [ids.browser] }],
-          serializeCategories(categories),
-          [['Tickets']]
+          { categories, filter_categories: [['Tickets']] }
         ).split('\n')
       );
       expect(report.duration).toBe(10);
+    } finally {
+      for (const id of created) await request(`/buckets/${id}`, 'DELETE');
+    }
+  });
+
+  test('a call in a tab and an always active app count the same in every view', async () => {
+    const host = `sound-${process.pid}-${Date.now()}`;
+    const ids = {
+      window: `aw-watcher-window_${host}`,
+      afk: `aw-watcher-afk_${host}`,
+      browser: `aw-watcher-web-firefox_${host}`,
+    };
+    const at = (second: number) => `2026-01-01T12:00:${second}Z`;
+    const page = (second: number, title: string, audible: boolean) => ({
+      timestamp: at(second),
+      duration: 10,
+      data: { url: 'https://example.com/', title, audible, incognito: false },
+    });
+    const app = (second: number, name: string, title: string) => ({
+      timestamp: at(second),
+      duration: 10,
+      data: { app: name, title },
+    });
+    // Typing for 10 s, then away: 10 s each of a call in a tab, a silent page and Zoom
+    const buckets = [
+      {
+        id: ids.window,
+        type: 'currentwindow',
+        events: [
+          app(10, 'Editor', 'Draft'),
+          app(20, 'firefox', 'Call'),
+          app(30, 'firefox', 'Silent'),
+          app(40, 'Zoom', 'Meeting'),
+        ],
+      },
+      {
+        id: ids.afk,
+        type: 'afkstatus',
+        events: [
+          { timestamp: at(10), duration: 10, data: { status: 'not-afk' } },
+          { timestamp: at(20), duration: 30, data: { status: 'afk' } },
+        ],
+      },
+      {
+        id: ids.browser,
+        type: 'web.tab.current',
+        events: [page(20, 'Call', true), page(30, 'Silent', false)],
+      },
+    ].map(b => ({ ...b, hostname: host }));
+    const timeperiods = ['2026-01-01T12:00:00Z/2026-01-01T12:01:00Z'];
+    const created: string[] = [];
+    try {
+      for (const { id, type, events } of buckets) {
+        await request(`/buckets/${id}`, 'POST', {
+          client: 'aw-webui-regression-test',
+          type,
+          hostname: host,
+        });
+        created.push(id);
+        await request(`/buckets/${id}/events`, 'POST', events);
+      }
+      const run = async (query: string[]) =>
+        (await request('/query/', 'POST', { timeperiods, query }))[0];
+
+      setActivePinia(createPinia());
+      useBucketsStore().update_buckets(buckets as any);
+      useSettingsStore().always_active_pattern = 'Zoom';
+      const params = {
+        ...useBucketsStore().desktopQueryParams(host),
+        filter_afk: true,
+        categories: [],
+        filter_categories: [],
+      };
+      const activity = await run(fullDesktopQuery(params));
+      expect(activity.window.duration).toBe(30);
+      // Trends, Report, Alerts, Graph and the Category Builder
+      const events = await run([...canonicalEvents(params).split('\n'), 'RETURN = events;']);
+      expect(events.map((e: any) => e.data.title).sort()).toEqual(['Call', 'Draft', 'Meeting']);
+      // Work Report and Billable Hours
+      const report = await run(
+        buildWorkReportQuery(getWorkReportHostBuckets([host], buckets as any), {
+          categories: [],
+          filter_categories: [],
+          always_active_pattern: 'Zoom',
+        }).split('\n')
+      );
+      expect(report.duration).toBe(30);
     } finally {
       for (const id of created) await request(`/buckets/${id}`, 'DELETE');
     }
@@ -371,11 +455,10 @@ describeWithServer('browser regex matching through the server', () => {
 
       const [report] = await request('/query/', 'POST', {
         timeperiods,
-        query: buildWorkReportQuery(
-          [{ host: suffix, window: windowBucket, afk: activeBucket }],
-          serializeCategories(params.categories),
-          supportsSemicolonInEscapedQuote ? [['C'], ['Draft']] : [['C']]
-        ).split('\n'),
+        query: buildWorkReportQuery([{ host: suffix, window: windowBucket, afk: activeBucket }], {
+          categories: params.categories,
+          filter_categories: supportsSemicolonInEscapedQuote ? [['C'], ['Draft']] : [['C']],
+        }).split('\n'),
       });
       expect(report.duration).toBe(supportsSemicolonInEscapedQuote ? 20 : 10);
 

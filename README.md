@@ -147,6 +147,10 @@ leave the address and its parts out. Stopwatch time is not enriched; incognito b
 events are excluded from this merge, and existing window-watcher fields take
 precedence.
 
+- **Calls and videos count everywhere.** Trends, Report, Work Report, Billable Hours,
+  Alerts, Graph and the Category Builder now count time without input as Activity does
+  by default: a browser tab in front that plays sound, and apps matching the
+  always-active pattern. With several devices, sound is not counted, as in Activity.
 - **Existing totals can change.** Rules with blank match fields inspect every
   string field, now including browser URLs and domains. For example, an unanchored
   `vim` expression also matches `vimeo.com`, and `ActivityWatch|aw-` can match a URL

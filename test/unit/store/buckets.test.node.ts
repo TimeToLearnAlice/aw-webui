@@ -2,8 +2,8 @@ import { setActivePinia, createPinia } from 'pinia';
 
 import { useBucketsStore } from '~/stores/buckets';
 import { useServerStore } from '~/stores/server';
+import { useSettingsStore } from '~/stores/settings';
 import { IBucket } from '~/util/interfaces';
-import { setSupportsMergeSubwatcherFields } from '~/util/serverCapabilities';
 
 function bucket(partial: Partial<IBucket> & { id: string }): IBucket {
   return {
@@ -176,9 +176,7 @@ describe('desktopBucketIds', () => {
   });
 });
 
-afterEach(() => setSupportsMergeSubwatcherFields(false));
-
-test('desktopCategoryBucketIds adds the browser buckets of the host', () => {
+test('desktopQueryParams counts what Activity counts: browser buckets, sound, always active', () => {
   setActivePinia(createPinia());
   const store = useBucketsStore();
   store.update_buckets([
@@ -187,14 +185,14 @@ test('desktopCategoryBucketIds adds the browser buckets of the host', () => {
     bucket({ id: 'aw-watcher-web-firefox_laptop', hostname: 'laptop', type: 'web.tab.current' }),
     bucket({ id: 'aw-watcher-web-chrome', hostname: 'unknown', type: 'web.tab.current' }),
   ]);
-  // A server that can't use the addresses shouldn't have to fetch them
-  expect(store.desktopCategoryBucketIds('laptop').bid_browsers).toEqual([]);
-  setSupportsMergeSubwatcherFields(true);
-  expect(store.desktopCategoryBucketIds('laptop')).toEqual({
+  useSettingsStore().always_active_pattern = 'Zoom';
+  expect(store.desktopQueryParams('laptop')).toEqual({
     bid_window: 'aw-watcher-window_laptop',
     bid_afk: 'aw-watcher-afk_laptop',
     bid_browsers: ['aw-watcher-web-firefox_laptop'],
+    include_audible: true,
+    always_active_pattern: 'Zoom',
   });
   // Extensions from before the hostname was recorded
-  expect(store.desktopCategoryBucketIds('desktop').bid_browsers).toEqual(['aw-watcher-web-chrome']);
+  expect(store.desktopQueryParams('desktop').bid_browsers).toEqual(['aw-watcher-web-chrome']);
 });

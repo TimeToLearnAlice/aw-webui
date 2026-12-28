@@ -4,8 +4,8 @@ import { IBucket } from '~/util/interfaces';
 import { defineStore } from 'pinia';
 import { getClient } from '~/util/awclient';
 import { useServerStore } from '~/stores/server';
+import { useSettingsStore } from '~/stores/settings';
 import { deviceHostnames } from '~/util/hostnames';
-import { supportsMergeSubwatcherFields } from '~/util/serverCapabilities';
 import { separateSameNameDevices } from '~/util/syncedDevices';
 
 function select_buckets(
@@ -132,17 +132,21 @@ export const useBucketsStore = defineStore('buckets', {
         bid_afk: this.bucketsAFK(host)[0] || 'aw-watcher-afk_' + host,
       });
     },
-    // The same with the host's browser buckets, for every query that sorts time
-    // into categories: rules can match the address of the page. None on servers that
-    // can't use them, where fetching the browser events would only take time.
-    desktopCategoryBucketIds(): (host: string) => {
+    // What canonicalEvents needs to count and sort a desktop host's time as the Activity
+    // page does by default. With the browser buckets, rules can match the address of the
+    // page, and a video or call in a tab counts as active without any input.
+    desktopQueryParams(): (host: string) => {
       bid_window: string;
       bid_afk: string;
       bid_browsers: string[];
+      include_audible: boolean;
+      always_active_pattern: string;
     } {
       return host => ({
         ...this.desktopBucketIds(host),
-        bid_browsers: supportsMergeSubwatcherFields() ? this.bucketsBrowser(host) : [],
+        bid_browsers: this.bucketsBrowser(host),
+        include_audible: true,
+        always_active_pattern: useSettingsStore().always_active_pattern,
       });
     },
     bucketsAndroid(): (host: string) => string[] {

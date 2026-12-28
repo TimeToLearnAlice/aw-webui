@@ -43,7 +43,7 @@ export function categoryTimelineQuery(
       });
     }
     const afk = all.find(b => b.type === 'afkstatus' && b.hostname === bucket.hostname);
-    // Fetched only where the server can use them, as in bucketsStore.desktopCategoryBucketIds.
+    // Fetched only where the server can use them.
     const browsers = supportsMergeSubwatcherFields()
       ? all.filter(b => b.type === 'web.tab.current')
       : [];
