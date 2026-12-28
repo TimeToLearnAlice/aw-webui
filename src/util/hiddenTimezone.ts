@@ -17,3 +17,14 @@ export function browserHidesTimezone(win: Window = window): boolean {
     [win.screen.height, win.outerHeight].every(height => height === win.innerHeight)
   );
 }
+
+/**
+ * The value for privacy.resistFingerprinting.exemptedDomains that makes this page show local time.
+ * It has both names of this computer: whoever follows the advice at one address and later opens
+ * the other would otherwise replace the first with the second.
+ */
+export function exemptedDomains(hostname: string): string {
+  // Firefox compares IPv6 addresses without their brackets.
+  const host = hostname.replace(/^\[|\]$/g, '');
+  return [...new Set(['localhost', '127.0.0.1', host])].join(',');
+}

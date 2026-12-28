@@ -1,7 +1,7 @@
 import { createLocalVue, mount } from '@vue/test-utils';
 import BootstrapVue from 'bootstrap-vue';
 import HiddenTimezoneBanner from '~/components/HiddenTimezoneBanner.vue';
-import { browserHidesTimezone } from '~/util/hiddenTimezone';
+import { browserHidesTimezone, exemptedDomains } from '~/util/hiddenTimezone';
 import { i18n } from '~/i18n';
 
 const localVue = createLocalVue();
@@ -40,15 +40,29 @@ describe('browserHidesTimezone', () => {
     expect(browserHidesTimezone(page())).toBe(false);
   });
 
-  test('says nothing to people who live in Iceland', () => {
+  test.each([
+    ['screen is wider', [1366, 600], [1200, 600]],
+    ['screen is taller', [1200, 768], [1200, 600]],
+    ['window is wider', [1200, 600], [1216, 600]],
+    ['window is taller', [1200, 600], [1200, 686]],
+  ])('says nothing to people who live in Iceland: the %s than the page', (_, screenSize, outer) => {
     zone('Atlantic/Reykjavik');
-    expect(browserHidesTimezone(page(FIREFOX, [1366, 768], [1200, 686]))).toBe(false);
+    expect(browserHidesTimezone(page(FIREFOX, screenSize, outer))).toBe(false);
   });
 
   test('says nothing in other browsers, where the setting does not exist', () => {
     zone('UTC');
     expect(browserHidesTimezone(page(CHROME))).toBe(false);
   });
+});
+
+test.each([
+  ['localhost', 'localhost,127.0.0.1'],
+  ['127.0.0.1', 'localhost,127.0.0.1'],
+  ['nas.local', 'localhost,127.0.0.1,nas.local'],
+  ['[::1]', 'localhost,127.0.0.1,::1'],
+])('the setting for a page at %s', (hostname, value) => {
+  expect(exemptedDomains(hostname)).toBe(value);
 });
 
 describe('hidden time zone banner', () => {
@@ -68,7 +82,7 @@ describe('hidden time zone banner', () => {
     zone('Atlantic/Reykjavik');
     const wrapper = await show();
     expect(wrapper.text()).toContain(
-      'set privacy.resistFingerprinting.exemptedDomains to localhost and reload'
+      'set privacy.resistFingerprinting.exemptedDomains to localhost,127.0.0.1 and reload'
     );
   });
 

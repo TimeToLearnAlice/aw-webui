@@ -1046,7 +1046,7 @@ export default {
       title: 'Seu navegador esconde seu fuso horário do ActivityWatch.',
       effect:
         'Por isso, todos os horários aqui estão em UTC, e os dias começam e terminam na hora errada.',
-      fix: 'Para ver o seu próprio horário, abra {page}, defina {setting} como {host} e recarregue esta página. Os outros sites continuarão sem ver seu fuso horário.',
+      fix: 'Para ver o seu próprio horário, abra {page}, defina {setting} como {value} e recarregue esta página. Os outros sites continuarão sem ver seu fuso horário.',
     },
     notices: {
       title: 'Avisos',

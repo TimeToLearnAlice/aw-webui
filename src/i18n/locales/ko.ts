@@ -1062,7 +1062,7 @@ export default {
     hiddenTimezone: {
       title: '브라우저가 ActivityWatch에 시간대를 숨기고 있습니다.',
       effect: '그래서 여기의 모든 시간은 UTC로 표시되고, 하루가 잘못된 시각에 시작되고 끝납니다.',
-      fix: '내 시간으로 보려면 {page} 페이지를 열고 {setting} 설정의 값을 {host} 로 바꾼 뒤 이 페이지를 새로 고치세요. 다른 웹사이트는 여전히 시간대를 볼 수 없습니다.',
+      fix: '내 시간으로 보려면 {page} 페이지를 열고 {setting} 설정의 값을 {value} 로 바꾼 뒤 이 페이지를 새로 고치세요. 다른 웹사이트는 여전히 시간대를 볼 수 없습니다.',
     },
     notices: {
       title: '소식',

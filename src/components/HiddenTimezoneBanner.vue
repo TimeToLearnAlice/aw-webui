@@ -16,12 +16,12 @@ b-alert.my-2(
       code about:config
     template(v-slot:setting)
       code.text-break privacy.resistFingerprinting.exemptedDomains
-    template(v-slot:host)
-      code {{ host }}
+    template(v-slot:value)
+      code.text-break {{ value }}
 </template>
 
 <script lang="ts">
-import { browserHidesTimezone } from '~/util/hiddenTimezone';
+import { browserHidesTimezone, exemptedDomains } from '~/util/hiddenTimezone';
 
 // Kept in this browser, not on the server: other browsers may show the right time.
 const DISMISSED_KEY = 'aw-hidden-timezone-dismissed';
@@ -31,7 +31,7 @@ export default {
   data() {
     return {
       isVisible: false,
-      host: window.location.hostname,
+      value: exemptedDomains(window.location.hostname),
     };
   },
   mounted() {

@@ -1042,7 +1042,7 @@ export default {
     hiddenTimezone: {
       title: 'Din webbläsare döljer din tidszon för ActivityWatch.',
       effect: 'Därför visas alla tider här i UTC, och dagarna börjar och slutar vid fel timme.',
-      fix: 'För att se din egen tid, öppna {page}, sätt {setting} till {host} och ladda om sidan. Andra webbplatser ser fortfarande inte din tidszon.',
+      fix: 'För att se din egen tid, öppna {page}, sätt {setting} till {value} och ladda om sidan. Andra webbplatser ser fortfarande inte din tidszon.',
     },
     notices: {
       title: 'Meddelanden',

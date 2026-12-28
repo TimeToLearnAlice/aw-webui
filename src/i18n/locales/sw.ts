@@ -1032,10 +1032,10 @@ export default {
       timelineExperiment: 'Haiko tayari kwa uzalishaji, bado inafanywa majaribio',
     },
     hiddenTimezone: {
-      title: 'Kivinjari chako kinaficha saa za eneo lako kwa ActivityWatch.',
+      title: 'Kivinjari chako kinaficha eneo lako la saa ili ActivityWatch isilione.',
       effect:
         'Kwa hiyo nyakati zote hapa ni za UTC, na siku zinaanza na kuisha kwa saa isiyo sahihi.',
-      fix: 'Ili kuona saa zako mwenyewe, fungua {page}, weka {setting} kuwa {host}, kisha pakia upya ukurasa huu. Tovuti nyingine bado hazitaona saa za eneo lako.',
+      fix: 'Ili kuona saa zako mwenyewe, fungua {page}, weka {setting} kuwa {value}, kisha pakia upya ukurasa huu. Tovuti nyingine bado hazitaona eneo lako la saa.',
     },
     notices: {
       title: 'Arifa',

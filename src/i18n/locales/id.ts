@@ -1029,7 +1029,7 @@ export default {
       title: 'Peramban Anda menyembunyikan zona waktu Anda dari ActivityWatch.',
       effect:
         'Karena itu semua waktu di sini ditampilkan dalam UTC, dan hari dimulai serta berakhir pada jam yang salah.',
-      fix: 'Untuk melihat waktu Anda sendiri, buka {page}, atur {setting} menjadi {host}, lalu muat ulang halaman ini. Situs web lain tetap tidak dapat melihat zona waktu Anda.',
+      fix: 'Untuk melihat waktu Anda sendiri, buka {page}, atur {setting} menjadi {value}, lalu muat ulang halaman ini. Situs web lain tetap tidak dapat melihat zona waktu Anda.',
     },
     notices: {
       title: 'Pemberitahuan',

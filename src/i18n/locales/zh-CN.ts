@@ -1042,7 +1042,7 @@ export default {
     hiddenTimezone: {
       title: '您的浏览器对 ActivityWatch 隐藏了您的时区。',
       effect: '因此这里的所有时间都是 UTC 时间，每天开始和结束的时刻也不对。',
-      fix: '要显示您自己的时间，请打开 {page}，将 {setting} 的值设为 {host}，然后重新加载此页面。其他网站仍然看不到您的时区。',
+      fix: '要显示您自己的时间，请打开 {page}，将 {setting} 的值设为 {value}，然后重新加载此页面。其他网站仍然看不到您的时区。',
     },
     notices: {
       title: '通知',
