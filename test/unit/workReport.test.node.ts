@@ -33,7 +33,7 @@ const buckets = [
 ];
 
 // Every category, no rules
-const everything = { categories: [], filter_categories: [] };
+const everything = { categories: [], filter_categories: [], include_audible: true };
 
 describe('workReport host helpers', () => {
   test('getWorkReportHostOptions disables hosts without AFK buckets', () => {
@@ -219,10 +219,10 @@ describe('time without input in the work report', () => {
     browsers: [`aw-watcher-web-firefox_${name}`],
   });
 
-  test('counts sound in a browser tab for one device, as Activity does', () => {
-    expect(buildWorkReportQuery([host('laptop')], everything)).toContain('"audible", [true]');
-    // With several, a video on one would replace the work done on another
-    expect(buildWorkReportQuery([host('laptop'), host('desktop')], everything)).not.toContain(
+  test('counts sound in a browser tab on every device, unless switched off', () => {
+    const both = [host('laptop'), host('desktop')];
+    expect(buildWorkReportQuery(both, everything).match(/"audible", \[true\]/g)).toHaveLength(2);
+    expect(buildWorkReportQuery(both, { ...everything, include_audible: false })).not.toContain(
       'audible'
     );
   });

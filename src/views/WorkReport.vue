@@ -44,6 +44,9 @@ div
       b-form-group(:label="$t('ui.workReport.dateRange')" label-class="font-weight-bold")
         b-form-select(v-model="dateRange" :options="dateRangeOptions")
 
+  b-form-checkbox.mb-3(v-model="includeAudible" :title="$t('activity.filterAudibleTooltip')")
+    | {{ $t('activity.audibleActive') }}
+
   div.mb-3.report-actions
     b-button(@click="loadData" variant="primary")
       icon(name="sync")
@@ -112,6 +115,7 @@ import 'vue-awesome/icons/download';
 interface CalculationParameters {
   categories: string[];
   breakTime: number;
+  includeAudible: boolean;
   dateRange: string;
   hosts: string[];
   timeperiods: string[];
@@ -137,6 +141,7 @@ export default {
       selectedHosts: [] as string[],
       selectedCategories: [JSON.stringify(['Work'])],
       breakTime: 5,
+      includeAudible: true,
       dateRange: 'last7d',
 
       loading: false,
@@ -291,10 +296,12 @@ export default {
           categories: this.categoryStore.classes_for_query,
           filter_categories: categoriesFilter,
           always_active_pattern: this.settingsStore.always_active_pattern,
+          include_audible: this.includeAudible,
         });
         const parameters: CalculationParameters = {
           categories: [...this.selectedCategories],
           breakTime: this.breakTime,
+          includeAudible: this.includeAudible,
           dateRange: this.dateRange,
           hosts: hostsToQuery.map(host => host.host),
           timeperiods: [...timeperiods],

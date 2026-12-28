@@ -150,7 +150,8 @@ precedence.
 - **Calls and videos count everywhere.** Trends, Report, Work Report, Billable Hours,
   Alerts, Graph and the Category Builder now count time without input as Activity does
   by default: a browser tab in front that plays sound, and apps matching the
-  always-active pattern. With several devices, sound is not counted, as in Activity.
+  always-active pattern. Work Report and Billable Hours have a checkbox to leave the
+  sound out. With several devices, time with input on one goes before sound on another.
 - **Existing totals can change.** Rules with blank match fields inspect every
   string field, now including browser URLs and domains. For example, an unanchored
   `vim` expression also matches `vimeo.com`, and `ActivityWatch|aw-` can match a URL

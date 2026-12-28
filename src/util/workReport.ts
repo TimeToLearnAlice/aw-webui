@@ -96,10 +96,14 @@ export function getSupportedWorkReportHosts(selectedHosts: string[], buckets: IB
 }
 
 // Builds the query of Work Report and Billable Hours: the time in `filter_categories` (all
-// of it when empty) on the given hosts. Where hosts overlap, the first one wins.
+// of it when empty) on the given hosts. Where hosts overlap, time with input wins over time
+// without (sound, always active apps), and then the first host.
 export function buildWorkReportQuery(
   hosts: WorkReportHostBuckets[],
-  params: Pick<DesktopQueryParams, 'categories' | 'filter_categories' | 'always_active_pattern'>
+  params: Pick<
+    DesktopQueryParams,
+    'categories' | 'filter_categories' | 'always_active_pattern' | 'include_audible'
+  >
 ): string {
   const perHost = hosts.map((host, i) =>
     canonicalEvents({
@@ -108,13 +112,19 @@ export function buildWorkReportQuery(
       bid_afk: host.afk,
       bid_browsers: host.browsers || [],
       filter_afk: true,
-      // As in Activity, only for a single device: a video on one would otherwise take the
-      // place of the work done on another at the same time.
-      include_audible: hosts.length === 1,
       return_variable_suffix: String(i),
     })
   );
-  const union = hosts.map((_host, i) => `events = union_no_overlap(events, events_${i});`);
+  // Typed time of every host first: a video or an idle call on one must not take the place of
+  // the work done on another at the same time. The rest then fills what is left.
+  const union = [
+    ...hosts.map(
+      (host, i) =>
+        `typed = filter_keyvals(flood(query_bucket("${host.afk}")), "status", ["not-afk"]);
+events = union_no_overlap(events, filter_period_intersect(events_${i}, typed));`
+    ),
+    ...hosts.map((_host, i) => `events = union_no_overlap(events, events_${i});`),
+  ];
   return [
     ...perHost,
     'events = [];',

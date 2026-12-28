@@ -370,11 +370,94 @@ describeWithServer('browser regex matching through the server', () => {
           categories: [],
           filter_categories: [],
           always_active_pattern: 'Zoom',
+          include_audible: true,
         }).split('\n')
       );
       expect(report.duration).toBe(30);
     } finally {
       for (const id of created) await request(`/buckets/${id}`, 'DELETE');
+    }
+  });
+
+  test('with several devices, time with input goes before sound and always active apps', async () => {
+    const id = `${process.pid}-${Date.now()}`;
+    const at = (second: number) => `2026-01-01T12:00:${second}Z`;
+    const app = (second: number, name: string, title: string) => ({
+      timestamp: at(second),
+      duration: 10,
+      data: { app: name, title },
+    });
+    const status = (second: number, duration: number, value: string) => ({
+      timestamp: at(second),
+      duration,
+      data: { status: value },
+    });
+    const call = { url: 'https://example.com/', title: 'Call', audible: true, incognito: false };
+    // On the laptop: typing, then 10 s each of a call in a tab and Zoom without input.
+    // On the second device: typing during Zoom. The third one has no events.
+    const events: Record<string, Record<string, any[]>> = {
+      laptop: {
+        currentwindow: [
+          app(10, 'Editor', 'Draft'),
+          app(20, 'firefox', 'Call'),
+          app(30, 'Zoom', 'Meeting'),
+        ],
+        afkstatus: [status(10, 10, 'not-afk'), status(20, 20, 'afk')],
+        'web.tab.current': [{ timestamp: at(20), duration: 10, data: call }],
+      },
+      second: {
+        currentwindow: [app(30, 'Editor', 'Invoice')],
+        afkstatus: [status(30, 10, 'not-afk')],
+      },
+      empty: { currentwindow: [], afkstatus: [] },
+    };
+    const watchers: Record<string, string> = {
+      currentwindow: 'aw-watcher-window',
+      afkstatus: 'aw-watcher-afk',
+      'web.tab.current': 'aw-watcher-web-firefox',
+    };
+    const buckets = Object.entries(events).flatMap(([name, types]) =>
+      Object.entries(types).map(([type, list]) => ({
+        id: `${watchers[type]}_${name}-${id}`,
+        type,
+        hostname: `${name}-${id}`,
+        events: list,
+      }))
+    );
+    const created: string[] = [];
+    try {
+      for (const bucket of buckets) {
+        await request(`/buckets/${bucket.id}`, 'POST', {
+          client: 'aw-webui-regression-test',
+          type: bucket.type,
+          hostname: bucket.hostname,
+        });
+        created.push(bucket.id);
+        if (bucket.events.length > 0) {
+          await request(`/buckets/${bucket.id}/events`, 'POST', bucket.events);
+        }
+      }
+      const titles = async (names: string[], include_audible = true) => {
+        const hosts = names.map(name => `${name}-${id}`);
+        const query = buildWorkReportQuery(getWorkReportHostBuckets(hosts, buckets as any), {
+          categories: [],
+          filter_categories: [],
+          always_active_pattern: 'Zoom',
+          include_audible,
+        }).split('\n');
+        const timeperiods = ['2026-01-01T12:00:00Z/2026-01-01T12:01:00Z'];
+        const [report] = await request('/query/', 'POST', { timeperiods, query });
+        const shown = report.events.filter((e: any) => e.duration > 0);
+        expect(report.duration).toBe(10 * shown.length);
+        return shown.map((e: any) => e.data.title).sort();
+      };
+      expect(await titles(['laptop', 'empty'])).toEqual(['Call', 'Draft', 'Meeting']);
+      expect(await titles(['empty', 'laptop'])).toEqual(['Call', 'Draft', 'Meeting']);
+      expect(await titles(['laptop', 'second'])).toEqual(['Call', 'Draft', 'Invoice']);
+      expect(await titles(['second', 'laptop'])).toEqual(['Call', 'Draft', 'Invoice']);
+      expect(await titles(['laptop', 'second'], false)).toEqual(['Draft', 'Invoice']);
+    } finally {
+      for (const bucket of created) await request(`/buckets/${bucket}`, 'DELETE');
     }
   });
 

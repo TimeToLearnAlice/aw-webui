@@ -24,6 +24,9 @@ div
           )
         small.text-muted {{ $t('ui.billing.defaultRateHelp') }}
 
+  b-form-checkbox.mb-3(v-model="includeAudible" :title="$t('activity.filterAudibleTooltip')")
+    | {{ $t('activity.audibleActive') }}
+
   div.mb-3
     b-button(@click="loadData" variant="primary" :disabled="loading")
       icon(name="sync")
@@ -120,6 +123,7 @@ export default {
       selectedHosts: [] as string[],
       dateRange: 'thisMonth',
       defaultRate: 0,
+      includeAudible: true,
       categoryRates: {} as Record<string, number>,
 
       loading: false,
@@ -211,6 +215,7 @@ export default {
           categories: this.categoryStore.classes_for_query,
           filter_categories: [],
           always_active_pattern: this.settingsStore.always_active_pattern,
+          include_audible: this.includeAudible,
         });
         const tp = this.getTimeperiod();
 

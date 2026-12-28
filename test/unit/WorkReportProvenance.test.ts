@@ -60,6 +60,7 @@ test('exports the successful calculation and effective queried inputs', async ()
   expect(data.parameters).toEqual({
     categories: ['["Work"]'],
     breakTime: 5,
+    includeAudible: true,
     dateRange: 'last7d',
     hosts: ['desktop'],
     timeperiods: periods,
@@ -117,6 +118,7 @@ test('captures inputs before an unresolved query and publishes them with results
   ctx.selectedCategories[0] = '["Leisure"]';
   ctx.selectedHosts[0] = 'other';
   ctx.breakTime = 30;
+  ctx.includeAudible = false;
   ctx.dateRange = 'last30d';
   ctx.categoryStore.all_categories[1].push('Changed');
   resolve(result());
@@ -124,6 +126,7 @@ test('captures inputs before an unresolved query and publishes them with results
   expect(exported(ctx).parameters).toEqual({
     categories: ['["Work"]'],
     breakTime: 5,
+    includeAudible: true,
     dateRange: 'last7d',
     hosts: ['desktop'],
     timeperiods: periods,

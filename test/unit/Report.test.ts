@@ -57,6 +57,8 @@ beforeEach(() => {
     bid_window: 'window-requested',
     bid_afk: 'afk-requested',
     bid_browsers: [],
+    include_audible: true,
+    always_active_pattern: '',
   });
   useCategoryStore().classes = [
     { name: ['Work'], rule: { type: 'none' }, data: { color: '#123456' } },
@@ -222,7 +224,9 @@ test('repeated generations replace the whole result, including a successful empt
     '2026-10-03',
     '2026-10-04',
   ]);
-  expect(query.mock.calls[1][1].join(';')).not.toContain('filter_period_intersect');
+  expect(query.mock.calls[1][1].join(';')).not.toContain(
+    'filter_period_intersect(events, not_afk)'
+  );
   query.mockResolvedValueOnce([[]]);
   await vm.generate();
   await vm.$nextTick();
