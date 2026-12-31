@@ -1,6 +1,9 @@
 import { createLocalVue, mount } from '@vue/test-utils';
 import BootstrapVue from 'bootstrap-vue';
-import HiddenTimezoneBanner from '~/components/HiddenTimezoneBanner.vue';
+import { createPinia, setActivePinia } from 'pinia';
+import HiddenTimezoneNotice from '~/components/HiddenTimezoneNotice.vue';
+import { useNoticesStore } from '~/stores/notices';
+import { useSettingsStore } from '~/stores/settings';
 import { browserHidesTimezone, exemptedDomains } from '~/util/hiddenTimezone';
 import { i18n } from '~/i18n';
 
@@ -26,7 +29,6 @@ const page = (userAgent = FIREFOX, screenSize = [1200, 600], outer = [1200, 600]
 
 afterEach(() => {
   jest.restoreAllMocks();
-  localStorage.clear();
 });
 
 describe('browserHidesTimezone', () => {
@@ -65,18 +67,26 @@ test.each([
   expect(exemptedDomains(hostname)).toBe(value);
 });
 
-describe('hidden time zone banner', () => {
+describe('hidden time zone notice', () => {
+  let update: jest.SpyInstance;
   const show = async () => {
-    const wrapper = mount(HiddenTimezoneBanner, { localVue, i18n } as any);
+    const wrapper = mount(HiddenTimezoneNotice, { localVue, i18n } as any);
     await wrapper.vm.$nextTick();
     return wrapper;
   };
   beforeEach(() => {
+    jest.useFakeTimers();
+    setActivePinia(createPinia());
+    const settings = useSettingsStore();
+    update = jest
+      .spyOn(settings, 'update')
+      .mockImplementation(async (data: any) => settings.$patch(data));
     jest.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue(FIREFOX);
     Object.assign(window, { outerWidth: window.innerWidth, outerHeight: window.innerHeight });
     jest.spyOn(window.screen, 'width', 'get').mockReturnValue(window.innerWidth);
     jest.spyOn(window.screen, 'height', 'get').mockReturnValue(window.innerHeight);
   });
+  afterEach(() => jest.useRealTimers());
 
   test('names the setting and the address of this page', async () => {
     zone('Atlantic/Reykjavik');
@@ -84,18 +94,54 @@ describe('hidden time zone banner', () => {
     expect(wrapper.text()).toContain(
       'set privacy.resistFingerprinting.exemptedDomains to localhost,127.0.0.1 and reload'
     );
+    wrapper.destroy();
   });
 
-  test('stays away once it is closed', async () => {
+  test('opens by itself once, then waits behind the bell', async () => {
     zone('Atlantic/Reykjavik');
+    const notices = useNoticesStore();
+    const first = await show();
+    expect(notices.hasUnseen).toBe(true);
+    expect(notices.isOpen).toBe(false);
+    jest.advanceTimersByTime(2000);
+    expect(notices.isOpen).toBe(true);
+    await first.vm.$nextTick();
+    expect(update).toHaveBeenCalledWith({ hiddenTimezoneNoticeShown: true });
+    notices.close();
+    first.destroy();
+    expect(notices.ids).toEqual([]);
+
+    const later = await show();
+    jest.advanceTimersByTime(60000);
+    expect(notices.ids).toEqual(['hidden-timezone']);
+    expect(notices.isOpen).toBe(false);
+    expect(update).toHaveBeenCalledTimes(1);
+    later.destroy();
+  });
+
+  test('does not open again when the user was faster', async () => {
+    zone('Atlantic/Reykjavik');
+    const notices = useNoticesStore();
     const wrapper = await show();
-    await wrapper.find('button.close').trigger('click');
-    expect(wrapper.find('.alert').exists()).toBe(false);
-    expect((await show()).find('.alert').exists()).toBe(false);
+    notices.open();
+    await wrapper.vm.$nextTick();
+    notices.close();
+    jest.advanceTimersByTime(60000);
+    expect(notices.isOpen).toBe(false);
+    expect(update).toHaveBeenCalledTimes(1);
+    wrapper.destroy();
   });
 
   test('is not there when the time zone is shown', async () => {
     zone('Asia/Tokyo');
-    expect((await show()).find('.alert').exists()).toBe(false);
+    const notices = useNoticesStore();
+    const wrapper = await show();
+    jest.advanceTimersByTime(60000);
+    expect(wrapper.find('.alert').exists()).toBe(false);
+    expect(notices.ids).toEqual([]);
+    notices.open();
+    await wrapper.vm.$nextTick();
+    expect(update).not.toHaveBeenCalled();
+    wrapper.destroy();
   });
 });

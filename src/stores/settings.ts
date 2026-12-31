@@ -117,6 +117,8 @@ interface State {
     // Hint shows when the uncategorized fraction crosses this ratio.
     minRatio: number;
   };
+  // The notice about a hidden time zone has opened by itself once.
+  hiddenTimezoneNoticeShown: boolean;
   always_active_pattern: string;
   privacy_filters: PrivacyFilterRule[];
   classes: Category[];
@@ -200,6 +202,8 @@ export const useSettingsStore = defineStore('settings', {
       minTotalSeconds: 60 * 60, // 1 hour
       minRatio: 0.3, // 30%
     },
+
+    hiddenTimezoneNoticeShown: false,
 
     always_active_pattern: '',
     privacy_filters: [],

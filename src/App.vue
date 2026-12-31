@@ -4,11 +4,11 @@ div#wrapper(v-if="loaded")
 
   div.aw-content(:class="{'container': !fullContainer, 'container-fluid': fullContainer}" :style="contentStyle").px-0.px-md-2
     div.aw-container.my-sm-3.mb-3.p-3
-      hidden-timezone-banner
       error-boundary
         router-view
 
   notice-host
+    hidden-timezone-notice
     user-satisfaction-poll
     new-release-notification(v-if="isNewReleaseCheckEnabled")
     aw-uncategorized-notification(v-if="activityPeriod" v-bind="activityPeriod")
