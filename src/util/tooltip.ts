@@ -21,10 +21,20 @@ function urlLink(value: unknown): string {
   return text;
 }
 
+// The server cuts events at the limits of the period it is asked for, which the views
+// send in whole seconds.
+function isCutAt(time: number, limit: moment.MomentInput): boolean {
+  if (limit == null) return false;
+  const ms = moment(limit).valueOf();
+  return [ms, Math.floor(ms / 1000) * 1000].some(cut => Math.abs(time - cut) <= 1);
+}
+
+// `period` is the [start, end] the events were fetched for, if any.
 export function buildTooltip(
   bucket: { type?: string } | null | undefined,
   e: IEvent,
-  timeFormat: TimelineTimeFormat = '24h'
+  timeFormat: TimelineTimeFormat = '24h',
+  period?: moment.MomentInput[] | null
 ): string {
   let inner = 'Unknown bucket type';
   // A bucket with no type, or an event with no data, must still render a
@@ -35,6 +45,8 @@ export function buildTooltip(
   // if same day, don't show date
   let start: any = moment(e.timestamp);
   let stop: any = moment(e.timestamp).add(e.duration, 'seconds');
+  const cutStart = isCutAt(start.valueOf(), period?.[0]);
+  const cutStop = isCutAt(stop.valueOf(), period?.[1]);
   const clock = timelineClockFormat(timeFormat);
   if (start.isSame(stop, 'day')) {
     start = start.format(clock);
@@ -43,6 +55,10 @@ export function buildTooltip(
     start = start.format(`YYYY-MM-DD ${clock}`);
     stop = stop.format(`YYYY-MM-DD ${clock}`);
   }
+
+  if (cutStart) start += ' or earlier';
+  if (cutStop) stop += ' or later';
+  const duration = seconds_to_duration(e.duration) + (cutStart || cutStop ? ' or more' : '');
 
   if (type == 'currentwindow') {
     inner = `
@@ -74,7 +90,7 @@ export function buildTooltip(
     <tr></tr>
     <tr><th>Start</th><td>${start}</td></tr>
     <tr><th>Stop</th><td>${stop}</td></tr>
-    <tr><th>Duration&nbsp;</th><td>${seconds_to_duration(e.duration)}</td></tr>
+    <tr><th>Duration&nbsp;</th><td>${duration}</td></tr>
     ${inner}
     </table>`);
 }

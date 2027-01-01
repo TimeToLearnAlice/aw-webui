@@ -1,3 +1,4 @@
+import moment from 'moment';
 import { buildTooltip } from '~/util/tooltip';
 
 describe('buildTooltip', () => {
@@ -41,6 +42,37 @@ describe('buildTooltip', () => {
       }
     );
     expect(html).toContain('payload');
+  });
+
+  describe('an event cut at the limits of the period shown', () => {
+    // As sent by the page: with milliseconds, which the request leaves out.
+    const period = [moment('2024-06-15T13:00:00.700'), moment('2024-06-15T14:00:00.700')];
+    const popup = (timestamp: string, duration: number) =>
+      buildTooltip({ type: 'test' }, { timestamp, duration, data: {} }, '24h', period);
+
+    test('says that it began earlier', () => {
+      const html = popup('2024-06-15T13:00:00', 1800);
+      expect(html).toContain('<td>13:00:00 or earlier</td>');
+      expect(html).toContain('<td>13:30:00</td>');
+      expect(html).toContain('<td>30m 0s or more</td>');
+    });
+
+    test('says that it went on', () => {
+      const html = popup('2024-06-15T13:30:00', 1800);
+      expect(html).toContain('<td>13:30:00</td>');
+      expect(html).toContain('<td>14:00:00 or later</td>');
+      expect(html).toContain('<td>30m 0s or more</td>');
+    });
+
+    test('gives plain times for an event inside the period', () => {
+      const html = popup('2024-06-15T13:00:02', 3596);
+      expect(html).not.toMatch(/or (earlier|later|more)/);
+    });
+
+    test.each([undefined, null])('gives plain times when the period is %s', none => {
+      const event = { timestamp: '2024-06-15T13:00:00', duration: 1800, data: {} };
+      expect(buildTooltip({ type: 'test' }, event, '24h', none)).toContain('<td>13:00:00</td>');
+    });
   });
 
   describe('time format', () => {

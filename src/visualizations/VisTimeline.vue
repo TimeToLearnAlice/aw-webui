@@ -412,7 +412,8 @@ export default {
         ? buildTooltip(
             { ...item.bucket, type: item.bucket.type || '' },
             item.event,
-            this.timeFormat
+            this.timeFormat,
+            this.queriedInterval
           )
         : '';
     },
