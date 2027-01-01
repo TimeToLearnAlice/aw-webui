@@ -121,6 +121,16 @@ import { supportsMergeSubwatcherFields } from '~/util/serverCapabilities';
 import 'vue-awesome/icons/trash';
 import 'vue-awesome/icons/plus';
 
+// url/$domain only reach categorized window events when the server can
+// merge browser fields and the query passes browser buckets (see
+// canonicalEvents). Without the merge only macOS window events carry
+// url, so don't offer these keys there.
+function offeredFields(): string[] {
+  return supportsMergeSubwatcherFields()
+    ? [...CANONICAL_SELECT_KEYS, ...BROWSER_SELECT_KEYS]
+    : [...CANONICAL_SELECT_KEYS];
+}
+
 function samePatterns(a: string[], b: string[]): boolean {
   return a.length === b.length && a.every((p, i) => p === b[i]);
 }
@@ -292,19 +302,11 @@ export default {
       return this.validPriority;
     },
     fieldOptions: function () {
-      // url/$domain only reach categorized window events when the server can
-      // merge browser fields and the query passes browser buckets (see
-      // canonicalEvents). Without the merge only macOS window events carry
-      // url, so don't offer these keys there.
-      const offered: readonly string[] = supportsMergeSubwatcherFields()
-        ? [...CANONICAL_SELECT_KEYS, ...BROWSER_SELECT_KEYS]
-        : CANONICAL_SELECT_KEYS;
-      const extra = (this.editing.match_fields || []).filter(k => !offered.includes(k));
-      return [...offered, ...extra];
+      return _.union(offeredFields(), this.editing.match_fields || []);
     },
     // The offered fields, and any other the stored rule already names.
     patternFields: function (): string[] {
-      return _.union(CANONICAL_SELECT_KEYS, Object.keys(this.editing.field_patterns));
+      return _.union(offeredFields(), Object.keys(this.editing.field_patterns));
     },
   },
   watch: {
@@ -556,7 +558,7 @@ export default {
         by_field: rule.type === 'regex' && !!rule.fields,
         // Every offered field needs its key from the start: Vue 2 doesn't see new ones.
         field_patterns: {
-          ...Object.fromEntries(CANONICAL_SELECT_KEYS.map(key => [key, ''])),
+          ...Object.fromEntries(offeredFields().map(key => [key, ''])),
           ...normalizeRuleFields(rule.fields),
         },
         priority: this.priorityFromRule(rule),

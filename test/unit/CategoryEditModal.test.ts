@@ -1089,6 +1089,33 @@ describe('CategoryEditModal a pattern for each field', () => {
     }
   });
 
+  test('offers url and $domain when the server merges browser fields', async () => {
+    setSupportsMergeSubwatcherFields(true);
+    const { wrapper, toggle, field, save } = await openModal({ type: 'regex', regex: 'x' });
+    try {
+      await toggle().setChecked(true);
+      await field('app').setValue('firefox');
+      await field('$domain').setValue('^github\\.com$');
+      expect(field('url').exists()).toBe(true);
+      expect((await save()).fields).toEqual({ app: 'firefox', $domain: '^github\\.com$' });
+    } finally {
+      setSupportsMergeSubwatcherFields(false);
+      wrapper.destroy();
+    }
+  });
+
+  test('does not offer url and $domain when the server cannot merge them', async () => {
+    const { wrapper, toggle, field } = await openModal({ type: 'regex', regex: 'x' });
+    try {
+      await toggle().setChecked(true);
+      expect(field('app').exists()).toBe(true);
+      expect(field('url').exists()).toBe(false);
+      expect(field('$domain').exists()).toBe(false);
+    } finally {
+      wrapper.destroy();
+    }
+  });
+
   test('switching a saved rule back to one pattern drops the fields', async () => {
     const { wrapper, toggle, field, canSubmit, save } = await openModal({
       type: 'regex',
