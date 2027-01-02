@@ -817,6 +817,8 @@ export default {
       noProductive: 'Aucune catégorie productive enregistrée pour le moment.',
       topDistracting: 'Les plus distrayantes',
       noDistracting: 'Aucune activité distrayante sur cette période.',
+      noScores:
+        'Aucune de vos catégories n’a encore de score. Pour en attribuer un, ouvrez {link}, modifiez la catégorie et désactivez « {inherit} ».',
     },
     summary: { showMore: 'Afficher plus' },
     report: {

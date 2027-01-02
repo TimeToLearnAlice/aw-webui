@@ -822,6 +822,8 @@ export default {
       noProductive: 'Noch keine produktiven Kategorien erfasst.',
       topDistracting: 'Größte Ablenkungen',
       noDistracting: 'Keine ablenkenden Aktivitäten in diesem Zeitraum.',
+      noScores:
+        'Noch keine deiner Kategorien hat einen Score. Um einen zu vergeben, öffne {link}, bearbeite die Kategorie und schalte „{inherit}“ aus.',
     },
     summary: { showMore: 'Mehr anzeigen' },
     report: {

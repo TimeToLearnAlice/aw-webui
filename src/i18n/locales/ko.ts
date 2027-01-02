@@ -833,6 +833,8 @@ export default {
       noProductive: '아직 기록된 생산적 카테고리가 없습니다.',
       topDistracting: '가장 방해되는 활동',
       noDistracting: '이 기간에 방해되는 활동이 없습니다.',
+      noScores:
+        '아직 점수가 지정된 카테고리가 없습니다. 점수를 지정하려면 {link}(으)로 이동해 카테고리를 편집하고 ‘{inherit}’ 옵션을 끄세요.',
     },
     summary: {
       showMore: '더 보기',

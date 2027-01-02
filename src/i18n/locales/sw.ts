@@ -806,6 +806,8 @@ export default {
       noProductive: 'Hakuna kategoria zenye tija zilizorekodiwa bado.',
       topDistracting: 'Inayosumbua zaidi',
       noDistracting: 'Hakuna shughuli inayosumbua katika kipindi hiki.',
+      noScores:
+        'Hakuna kategoria yako yenye alama bado. Ili kuipa kategoria alama, nenda {link}, hariri kategoria hiyo na uzime “{inherit}”.',
     },
     summary: { showMore: 'Onyesha zaidi' },
     report: {

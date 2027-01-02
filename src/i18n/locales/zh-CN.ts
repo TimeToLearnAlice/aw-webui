@@ -819,6 +819,7 @@ export default {
       noProductive: '尚未记录高效分类。',
       topDistracting: '分散注意力活动排行',
       noDistracting: '此时间段没有分散注意力的活动。',
+      noScores: '您的分类都还没有得分。要设置得分，请前往{link}，编辑该分类并关闭“{inherit}”。',
     },
     summary: { showMore: '显示更多' },
     report: {

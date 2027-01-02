@@ -14,32 +14,39 @@ div
       | {{score >= 0 ? '+' : ''}}{{ (Math.round(score * 10) / 10).toFixed(1) }}
     div.small.text-muted(v-if="!isNaN(score_productive_percent)")
       | {{score_productive_percent.toFixed(1)}}% {{ $t('ui.score.productive') }}
-  hr
-  div
-    b {{ $t('ui.score.topProductive') }}
-    div.mt-2(v-for="cat in top_productive" :key="cat.data.$category.join('>')")
-      div.d-flex.align-items-center
-        div
-          div {{categorySegmentLabel(cat.data.$category.slice(-1)[0])}}
-          div.small.text-muted(v-if="cat.data.$category.length > 1")
-            | {{categoryPathLabel(cat.data.$category.slice(0, -1))}}
-        div.ml-auto.text-success.h5.mb-0
-          | +{{ (Math.round(cat.data.$total_score * 10) / 10).toFixed(1) }}
-    p.text-muted.small.mb-0.mt-2(v-if="top_productive.length === 0")
-      | {{ $t('ui.score.noProductive') }}
-  hr
-  div
-    b {{ $t('ui.score.topDistracting') }}
-    div.mt-2(v-for="cat in top_distracting" :key="cat.data.$category.join('>')")
-      div.d-flex.align-items-center
-        div
-          div {{categorySegmentLabel(cat.data.$category.slice(-1)[0])}}
-          div.small.text-muted(v-if="cat.data.$category.length > 1")
-            | {{categoryPathLabel(cat.data.$category.slice(0, -1))}}
-        div.ml-auto.text-danger.h5.mb-0
-          | {{ (Math.round(cat.data.$total_score * 10) / 10).toFixed(1) }}
-    p.text-muted.small.mb-0.mt-2(v-if="top_distracting.length === 0")
-      | {{ $t('ui.score.noDistracting') }}
+  //- Categories saved before scores existed have none: say so, rather than +0.0 and two empty lists.
+  p.text-muted.small.mb-0.mt-3(v-if="!any_category_scored" data-testid="no-scores")
+    i18n(path="ui.score.noScores" tag="span")
+      template(v-slot:link)
+        router-link(to="/settings/categorization") {{ $t('settings.groups.categorization') }}
+      template(v-slot:inherit) {{ $t('ui.categoryEditor.inheritScore') }}
+  template(v-else)
+    hr
+    div
+      b {{ $t('ui.score.topProductive') }}
+      div.mt-2(v-for="cat in top_productive" :key="cat.data.$category.join('>')")
+        div.d-flex.align-items-center
+          div
+            div {{categorySegmentLabel(cat.data.$category.slice(-1)[0])}}
+            div.small.text-muted(v-if="cat.data.$category.length > 1")
+              | {{categoryPathLabel(cat.data.$category.slice(0, -1))}}
+          div.ml-auto.text-success.h5.mb-0
+            | +{{ (Math.round(cat.data.$total_score * 10) / 10).toFixed(1) }}
+      p.text-muted.small.mb-0.mt-2(v-if="top_productive.length === 0")
+        | {{ $t('ui.score.noProductive') }}
+    hr
+    div
+      b {{ $t('ui.score.topDistracting') }}
+      div.mt-2(v-for="cat in top_distracting" :key="cat.data.$category.join('>')")
+        div.d-flex.align-items-center
+          div
+            div {{categorySegmentLabel(cat.data.$category.slice(-1)[0])}}
+            div.small.text-muted(v-if="cat.data.$category.length > 1")
+              | {{categoryPathLabel(cat.data.$category.slice(0, -1))}}
+          div.ml-auto.text-danger.h5.mb-0
+            | {{ (Math.round(cat.data.$total_score * 10) / 10).toFixed(1) }}
+      p.text-muted.small.mb-0.mt-2(v-if="top_distracting.length === 0")
+        | {{ $t('ui.score.noDistracting') }}
 </template>
 
 <style scoped>
@@ -73,6 +80,8 @@ div
 import _ from 'lodash';
 import 'vue-awesome/icons/question-circle';
 import { useActivityStore } from '~/stores/activity';
+import { useCategoryStore } from '~/stores/categories';
+import { parseCategoryScore } from '~/util/categoryScore';
 import { IEvent } from '~/util/interfaces';
 import { periodReadable } from '~/util/timeperiod';
 import { categoryPathLabel, categorySegmentLabel } from '~/util/categoryLabels';
@@ -89,6 +98,9 @@ export default {
         cat.data.$total_score = (cat.duration / (60 * 60)) * cat.data.$score;
         return cat;
       });
+    },
+    any_category_scored: function (): boolean {
+      return useCategoryStore().classes.some(c => parseCategoryScore(c.data?.score) !== undefined);
     },
     score: function (): number {
       return _.sum(_.map(this.categories_with_score, cat => cat.data.$total_score));

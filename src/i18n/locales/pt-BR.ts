@@ -812,6 +812,8 @@ export default {
       noProductive: 'Nenhuma categoria produtiva registrada ainda.',
       topDistracting: 'Mais distrativas',
       noDistracting: 'Nenhuma atividade distrativa neste período.',
+      noScores:
+        'Nenhuma das suas categorias tem pontuação ainda. Para definir uma, acesse {link}, edite a categoria e desative “{inherit}”.',
     },
     summary: { showMore: 'Mostrar mais' },
     report: {

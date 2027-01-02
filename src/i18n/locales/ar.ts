@@ -790,6 +790,8 @@ export default {
       noProductive: 'لم تُسجَّل أي فئات منتجة بعد.',
       topDistracting: 'الأكثر تشتيتًا',
       noDistracting: 'لا يوجد نشاط مشتت في هذه الفترة.',
+      noScores:
+        'لا توجد درجة لأي من فئاتك بعد. لتحديد درجة لفئة، انتقل إلى {link}، وعدّل الفئة، وأوقف «{inherit}».',
     },
     summary: { showMore: 'عرض المزيد' },
     report: {

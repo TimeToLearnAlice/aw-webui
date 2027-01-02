@@ -804,6 +804,8 @@ export default {
       noProductive: '生産的なカテゴリはまだ記録されていません。',
       topDistracting: '気が散る上位',
       noDistracting: 'この期間に気が散る活動はありません。',
+      noScores:
+        'スコアが設定されたカテゴリはまだありません。設定するには、{link}を開いてカテゴリを編集し、「{inherit}」をオフにしてください。',
     },
     summary: { showMore: 'もっと見る' },
     report: {

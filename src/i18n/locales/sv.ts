@@ -810,6 +810,8 @@ export default {
       noProductive: 'Inga produktiva kategorier har registrerats än.',
       topDistracting: 'Mest distraherande',
       noDistracting: 'Ingen distraherande aktivitet under den här perioden.',
+      noScores:
+        'Ingen av dina kategorier har poäng än. För att ange poäng, gå till {link}, redigera kategorin och stäng av ”{inherit}”.',
     },
     summary: {
       showMore: 'Visa mer',

@@ -816,6 +816,7 @@ export default {
       noProductive: '尚未記錄到具生產力的分類。',
       topDistracting: '主要分心項目',
       noDistracting: '此期間內沒有分心活動。',
+      noScores: '您的分類都還沒有分數。若要設定分數，請前往{link}，編輯該分類並關閉「{inherit}」。',
     },
     summary: {
       showMore: '顯示更多',

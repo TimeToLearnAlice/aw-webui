@@ -801,6 +801,8 @@ export default {
       noProductive: 'Belum ada kategori produktif yang tercatat.',
       topDistracting: 'Paling mengganggu',
       noDistracting: 'Tidak ada aktivitas yang mengganggu pada periode ini.',
+      noScores:
+        'Belum ada kategori Anda yang memiliki skor. Untuk memberi skor, buka {link}, edit kategorinya, lalu nonaktifkan “{inherit}”.',
     },
     summary: { showMore: 'Tampilkan lebih banyak' },
     report: {

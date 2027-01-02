@@ -808,6 +808,8 @@ export default {
       noProductive: 'Aún no se ha registrado ninguna categoría productiva.',
       topDistracting: 'Más distractoras',
       noDistracting: 'No hay actividad distractora en este periodo.',
+      noScores:
+        'Ninguna de las categorías tiene puntuación todavía. Para asignar una, ve a {link}, edita la categoría y desactiva «{inherit}».',
     },
     summary: { showMore: 'Mostrar más' },
     report: {

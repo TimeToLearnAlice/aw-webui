@@ -855,6 +855,8 @@ export default {
       noProductive: 'No productive categories recorded yet.',
       topDistracting: 'Top distracting',
       noDistracting: 'No distracting activity in this period.',
+      noScores:
+        'None of your categories has a score yet. To give one a score, go to {link}, edit the category and turn off “{inherit}”.',
     },
     summary: { showMore: 'Show more' },
     report: {
